@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Image from "next/image";
 import { about } from "@/content/home";
+import { cn } from "@/lib/cn";
 import { RichText } from "@/components/ui/RichText";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitHeading } from "@/components/motion/SplitHeading";
@@ -32,40 +33,36 @@ export function AboutSection() {
             className="text-headline font-medium text-ivory"
           />
         </header>
+        {/* Trois phrases, sans cadre : une montée typographique jusqu'à la chute. */}
         <Reveal
           as="ul"
-          stagger={0.1}
-          className="mx-auto mt-12 flex max-w-4xl flex-col items-center gap-3 md:mt-16"
+          stagger={0.14}
+          className="relative mx-auto mt-14 flex max-w-5xl flex-col items-center gap-5 text-center md:mt-20 md:gap-7"
         >
           {name.pairs.map((pair, index) => {
             const last = index === name.pairs.length - 1;
             return (
               <li
                 key={pair.word}
-                className={
+                className={cn(
+                  "relative text-balance font-medium leading-[1.1]",
                   last
-                    ? "glass-light flex w-full flex-wrap items-baseline justify-center gap-x-3 gap-y-1 rounded-[1.6rem] px-6 py-5 text-center sm:py-6"
-                    : "surface flex w-full flex-wrap items-baseline justify-center gap-x-3 gap-y-1 rounded-[1.6rem] px-6 py-4 text-center"
-                }
+                    ? "isolate mt-4 text-[clamp(2.1rem,1.2rem+3.4vw,4.4rem)] tracking-[-0.04em] text-ivory md:mt-6"
+                    : "text-[clamp(1.35rem,1rem+1.5vw,2.3rem)] tracking-[-0.03em]",
+                  index === 0 && "text-dim",
+                  index === 1 && "text-mist",
+                )}
               >
-                <span
-                  className={
-                    last
-                      ? "text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)] font-semibold tracking-[-0.035em] text-ink-950"
-                      : "text-[clamp(1.25rem,1.05rem+0.8vw,1.7rem)] font-medium tracking-[-0.03em] text-mist"
-                  }
-                >
+                {last ? (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[220%] w-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(255_190_150/0.14),rgb(186_181_242/0.07)_55%,transparent)]"
+                  />
+                ) : null}
+                <span className={last ? "font-semibold" : "text-ivory/90"}>
                   <RichText text={pair.word} />
-                </span>
-                <span
-                  className={
-                    last
-                      ? "text-[clamp(1.1rem,1rem+0.5vw,1.4rem)] text-ink-700"
-                      : "text-[clamp(1rem,0.95rem+0.3vw,1.2rem)] text-dim"
-                  }
-                >
-                  {pair.text}
-                </span>
+                </span>{" "}
+                <span className={last ? "text-ivory/85" : undefined}>{pair.text}</span>
               </li>
             );
           })}
