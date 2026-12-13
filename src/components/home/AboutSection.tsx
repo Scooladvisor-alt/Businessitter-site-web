@@ -25,19 +25,16 @@ export function AboutSection() {
     >
       <div className="container-x">
         {/* 1. Le nom */}
-        <header className="mx-auto max-w-6xl text-center">
-          <SplitHeading
-            id="a-propos-title"
-            as="h1"
-            text={name.title}
-            className="text-headline font-medium text-ivory"
-          />
-        </header>
+        {/* Titre réservé aux lecteurs d'écran et au référencement : visuellement,
+            les trois phrases suffisent. */}
+        <h1 id="a-propos-title" className="sr-only">
+          {name.title.replaceAll("*", "")}
+        </h1>
         {/* Trois phrases, sans cadre : une montée typographique jusqu'à la chute. */}
         <Reveal
           as="ul"
           stagger={0.14}
-          className="relative mx-auto mt-14 flex max-w-5xl flex-col items-center gap-5 text-center md:mt-20 md:gap-7"
+          className="relative mx-auto flex max-w-5xl flex-col items-center gap-5 text-center md:gap-7"
         >
           {name.pairs.map((pair, index) => {
             const last = index === name.pairs.length - 1;
