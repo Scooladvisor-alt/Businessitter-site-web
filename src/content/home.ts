@@ -7,7 +7,7 @@ import { frDeep } from "@/lib/typography";
  * entrée de `titleLines` est une ligne animée du titre d'ouverture.
  */
 
-export type SceneKey = "phone" | "docs" | "report" | "journey" | "ops" | "custom";
+export type SceneKey = "phone" | "docs" | "comms" | "journey" | "ops" | "custom";
 export type TaskIcon =
   | "phone"
   | "mail"
@@ -88,10 +88,10 @@ export const possibilities = frDeep({
       steps: ["La demande est analysée", "Le devis est prérempli", "Vous validez, il part"],
     },
     {
-      key: "report",
-      tab: "Comptes rendus",
-      title: "Vos comptes rendus, *dictés*, pas tapés.",
-      steps: ["Le technicien dicte un vocal", "Le compte rendu est rédigé", "Le client le reçoit"],
+      key: "comms",
+      tab: "Communications",
+      title: "Vos clients, toujours *tenus au courant*.",
+      steps: ["Un client écrit", "L'assistant consulte le planning", "Il lui répond"],
     },
     {
       key: "journey",
@@ -172,21 +172,33 @@ export const scenes = frDeep({
     status: "Prêt pour validation",
     footnote: "Validation humaine avant tout envoi",
   },
-  report: {
-    voiceTitle: "Message vocal",
-    voiceFrom: "Fin d'intervention",
-    duration: "0:24",
-    transcript: "« Entretien fait, joint remplacé. Prochain passage dans un an. »",
-    photos: "Photos jointes",
-    documentTitle: "Compte rendu",
-    documentRef: "Intervention",
-    fields: [
-      { label: "Prestation", value: "Entretien annuel" },
-      { label: "Travaux", value: "Joint remplacé" },
-      { label: "Prochain passage", value: "Dans un an" },
+  comms: {
+    inboxTitle: "Messages reçus",
+    messages: [
+      {
+        key: "sms",
+        channel: "SMS",
+        text: "Le technicien passe à quelle heure ?",
+        status: "Répondu",
+      },
+      {
+        key: "mail",
+        channel: "E-mail",
+        text: "Pouvez-vous m'envoyer le compte rendu ?",
+        status: "Envoyé",
+      },
+      {
+        key: "voice",
+        channel: "Message vocal",
+        text: "Demande de rappel pour un devis",
+        status: "Transmis",
+      },
     ],
-    sent: "Envoyé au client",
-    invoice: "Facture à valider",
+    threadTitle: "SMS · 06 •• •• •• 17",
+    question: "Bonjour, le technicien passe à quelle heure ?",
+    tool: "Planning consulté",
+    answer: "Bonjour, votre technicien arrive vers 14 h 30.",
+    sent: "Envoyé",
   },
   ops: {
     hub: "Vos automatisations",

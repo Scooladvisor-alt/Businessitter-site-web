@@ -100,7 +100,7 @@ intérieures utilisent `page-hero`, `section` (une formation différente par sec
 | --- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | 1   | Ouverture (`#accueil`)                | Titre ciblé, tâches prises en charge, deux boutons et réassurance, sur le système 3D (WebGL)                          |
 | 2   | Le constat (`#constat`)               | Le flot des sollicitations s'accumule et s'accélère, la question, puis un seul flux traverse une passerelle           |
-| 3   | Concrètement (`#possibles`)           | Six cas métier (appels, devis, comptes rendus…) : interface animée et étapes, puis « Qu'aimeriez-vous automatiser ? » |
+| 3   | Concrètement (`#possibles`)           | Six cas métier (appels, devis, communications…) : interface animée et étapes, puis « Qu'aimeriez-vous automatiser ? » |
 | 4   | Notre approche (`#approche`)          | Quatre étapes reliées par une ligne lumineuse, chacune avec une petite illustration animée                            |
 | 5   | La transformation (`#transformation`) | Une semaine type : les tâches répétitives se réduisent, le temps utile s'élargit (sans chiffres)                      |
 | 6   | Réalisation (`#realisation`)          | Une carte compacte : SuperCalendar, déjà utilisé par des professionnels, et un lien discret                           |

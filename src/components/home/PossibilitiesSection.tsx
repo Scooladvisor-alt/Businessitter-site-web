@@ -4,8 +4,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import {
   ArrowRight,
   Blocks,
-  ClipboardCheck,
   HeartHandshake,
+  MessagesSquare,
   PhoneCall,
   ReceiptText,
   Workflow,
@@ -20,7 +20,7 @@ import { RichText } from "@/components/ui/RichText";
 import { AutomationPrompt } from "./AutomationPrompt";
 import { PhoneScene } from "./scenes/PhoneScene";
 import { DocsScene } from "./scenes/DocsScene";
-import { ReportScene } from "./scenes/ReportScene";
+import { CommsScene } from "./scenes/CommsScene";
 import { OpsScene } from "./scenes/OpsScene";
 import { JourneyScene } from "./scenes/JourneyScene";
 import { CustomScene } from "./scenes/CustomScene";
@@ -28,7 +28,7 @@ import { CustomScene } from "./scenes/CustomScene";
 const ICONS: Record<SceneKey, LucideIcon> = {
   phone: PhoneCall,
   docs: ReceiptText,
-  report: ClipboardCheck,
+  comms: MessagesSquare,
   journey: HeartHandshake,
   ops: Workflow,
   custom: Blocks,
@@ -37,7 +37,7 @@ const ICONS: Record<SceneKey, LucideIcon> = {
 const SCENES: Record<SceneKey, React.ComponentType<{ active: boolean }>> = {
   phone: PhoneScene,
   docs: DocsScene,
-  report: ReportScene,
+  comms: CommsScene,
   journey: JourneyScene,
   ops: OpsScene,
   custom: CustomScene,
