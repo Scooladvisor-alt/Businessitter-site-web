@@ -85,9 +85,9 @@ export default function OpengraphImage() {
                   color: "#f3a9b2",
                 }}
               >
-                {fr("l'administratif")}
+                {fr("l'administratif à l'IA")}
               </span>
-              <span style={{ marginLeft: 10 }}>{fr("à l'IA.")}</span>
+              <span>.</span>
             </div>
           </div>
         </div>

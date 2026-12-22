@@ -27,9 +27,9 @@ export type TaskStatus = "auto" | "review";
  * interviennent chez les clients et dont l'administratif déborde.
  */
 export const hero = frDeep({
-  titleLines: ["Entreprises du terrain,", "déléguez *l'administratif* à l'IA."],
+  titleLines: ["Entreprises du terrain,", "déléguez *l'administratif à l'IA*."],
   tasksLabel: "Ce que l'IA prend en charge",
-  tasks: ["Appels", "Devis", "Plannings", "Comptes rendus", "Factures", "Relances"],
+  tasks: ["Appels", "Devis", "Plannings", "Communications", "Factures", "Relances"],
   secondary: "Voir des exemples concrets",
   reassurance: ["De l'artisan à l'ETI", "Audit gratuit et sans engagement"],
 });
@@ -79,7 +79,7 @@ export const possibilities = frDeep({
       key: "phone",
       tab: "Appels",
       title: "Vos appels, *pris même sur le chantier*.",
-      steps: ["L'assistant décroche", "Il qualifie la demande", "Il cale le rendez-vous"],
+      steps: ["L'assistant décroche", "Il ajoute le rendez-vous à l'agenda", "Il confirme par SMS"],
     },
     {
       key: "docs",
@@ -141,9 +141,21 @@ export const scenes = frDeep({
       { from: "client", text: "Jeudi à 14 h, c'est parfait." },
       { from: "agent", text: "C'est noté. Vous recevrez une confirmation par SMS." },
     ],
-    result: "Rendez-vous créé",
-    resultDetail: "Jeudi · 14:00",
-    chips: ["Fiche client à jour", "Équipe informée"],
+    /** Les outils utilisés par l'assistant, une fois l'appel terminé. */
+    actions: [
+      {
+        key: "agenda",
+        tool: "Agenda de l'entreprise",
+        detail: "Rendez-vous ajouté · Jeudi 14:00",
+        status: "Ajouté",
+      },
+      {
+        key: "sms",
+        tool: "SMS au 06 •• •• •• 42",
+        detail: "« Votre rendez-vous est confirmé jeudi à 14 h. »",
+        status: "Envoyé",
+      },
+    ],
   },
   docs: {
     sourceTitle: "Informations collectées",

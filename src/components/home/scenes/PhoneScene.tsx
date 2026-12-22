@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import { Bot, CalendarCheck, Check, PhoneIncoming } from "lucide-react";
+import { Bot, CalendarPlus, Check, MessageSquareText, PhoneIncoming } from "lucide-react";
 import { scenes } from "@/content/home";
 import { cn } from "@/lib/cn";
-import { Artboard, Chip } from "./SceneParts";
+import { Artboard } from "./SceneParts";
 import { useSceneTimeline } from "./use-scene-timeline";
 
 const copy = scenes.phone;
@@ -22,27 +22,28 @@ export function PhoneScene({ active }: { active: boolean }) {
         { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.95 },
         1.5,
       )
-      .fromTo(q("[data-result]"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 5.5)
+      // Après l'appel : le rendez-vous est ajouté à l'agenda, puis le SMS part.
+      .fromTo(q("[data-result]"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, 5.1)
       .fromTo(
-        q("[data-result-check]"),
-        { scale: 0 },
-        { scale: 1, duration: 0.5, ease: "back.out(2.4)" },
+        q("[data-action]"),
+        { opacity: 0, x: -10 },
+        { opacity: 1, x: 0, duration: 0.45, stagger: 1 },
+        5.3,
+      )
+      .fromTo(
+        q("[data-action-status]"),
+        { opacity: 0, scale: 0.6 },
+        { opacity: 1, scale: 1, duration: 0.4, stagger: 1, ease: "back.out(2.4)" },
         5.8,
       )
-      .fromTo(
-        q("[data-result-chip]"),
-        { opacity: 0, y: 6 },
-        { opacity: 1, y: 0, duration: 0.4, stagger: 0.15 },
-        6.1,
-      )
-      .to({}, { duration: 1.4 });
+      .to({}, { duration: 1.6 });
   });
 
   return (
     <div ref={ref} className="absolute inset-0">
       <Artboard>
         <div className="flex h-full flex-col gap-3">
-          <div data-caller className="surface-raised flex items-center gap-3 rounded-2xl p-3.5">
+          <div data-caller className="surface-raised flex items-center gap-3 rounded-2xl p-3">
             <span className="relative flex size-10 items-center justify-center rounded-full bg-aqua/12 text-aqua">
               <span className="absolute inset-0 animate-ring rounded-full border border-aqua/40" />
               <PhoneIncoming className="size-4.5" strokeWidth={1.8} aria-hidden="true" />
@@ -73,13 +74,13 @@ export function PhoneScene({ active }: { active: boolean }) {
             </span>
           </div>
 
-          <div className="flex flex-1 flex-col justify-center gap-2 px-1">
+          <div className="flex flex-1 flex-col justify-center gap-1.5 px-1">
             {copy.transcript.map((line, i) => (
               <p
                 key={i}
                 data-bubble
                 className={cn(
-                  "max-w-[78%] rounded-2xl px-3.5 py-2.5 text-[12.5px] leading-snug",
+                  "max-w-[80%] rounded-2xl px-3.5 py-2 text-[12px] leading-snug",
                   line.from === "agent"
                     ? "self-end rounded-br-md border border-aqua/20 bg-aqua/10 text-ivory"
                     : "self-start rounded-bl-md border border-white/8 bg-white/[0.05] text-mist",
@@ -90,29 +91,36 @@ export function PhoneScene({ active }: { active: boolean }) {
             ))}
           </div>
 
-          <div data-result className="surface-raised rounded-2xl p-3.5">
-            <div className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-amber/12 text-amber">
-                <CalendarCheck className="size-4.5" strokeWidth={1.8} aria-hidden="true" />
-              </span>
-              <div className="flex-1">
-                <p className="text-[13px] font-medium text-ivory">{copy.result}</p>
-                <p className="text-[11px] tabular-nums text-mist">{copy.resultDetail}</p>
-              </div>
-              <span
-                data-result-check
-                className="flex size-7 items-center justify-center rounded-full bg-aqua text-ink-950"
-              >
-                <Check className="size-4" strokeWidth={2.6} aria-hidden="true" />
-              </span>
-            </div>
-            <div className="mt-3 flex gap-2">
-              {copy.chips.map((chip) => (
-                <Chip key={chip} data-result-chip tone="aqua">
-                  {chip}
-                </Chip>
-              ))}
-            </div>
+          <div data-result className="surface-raised rounded-2xl px-3.5 py-1.5">
+            <ul className="divide-y divide-white/[0.07]">
+              {copy.actions.map((action) => {
+                const agenda = action.key === "agenda";
+                const Icon = agenda ? CalendarPlus : MessageSquareText;
+                return (
+                  <li key={action.key} data-action className="flex items-center gap-3 py-2">
+                    <span
+                      className={cn(
+                        "flex size-9 shrink-0 items-center justify-center rounded-xl",
+                        agenda ? "bg-amber/12 text-amber" : "bg-sky/12 text-sky",
+                      )}
+                    >
+                      <Icon className="size-4" strokeWidth={1.8} aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[12px] font-medium text-ivory">{action.tool}</p>
+                      <p className="text-[11px] leading-snug text-mist">{action.detail}</p>
+                    </div>
+                    <span
+                      data-action-status
+                      className="flex shrink-0 items-center gap-1 rounded-full bg-aqua/12 px-2 py-1 text-[10.5px] font-medium leading-none text-aqua"
+                    >
+                      <Check className="size-3" strokeWidth={2.6} aria-hidden="true" />
+                      {action.status}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
       </Artboard>
