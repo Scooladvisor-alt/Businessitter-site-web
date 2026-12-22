@@ -7,9 +7,11 @@ import { CircleAlert, CircleCheck, LoaderCircle, Sparkles } from "lucide-react";
 import {
   AUDIT_ERRORS,
   AUDIT_FIELD_ORDER,
+  COMPANY_SIZES,
   LIMITS,
   NETWORK_ERROR,
   SECTORS,
+  companySizeLabel,
   sanitizeAudit,
   validateAudit,
   validateField,
@@ -18,7 +20,7 @@ import {
   type AuditFields,
   type AuditResponse,
 } from "@/lib/audit";
-import { auditDraft } from "@/lib/audit-draft";
+import { auditDraft, auditSize } from "@/lib/audit-draft";
 import { cn } from "@/lib/cn";
 import { fr } from "@/lib/typography";
 import { Button, SlidingArrow } from "@/components/ui/Button";
@@ -29,6 +31,7 @@ const copy = {
   company: { label: fr("Nom de l'entreprise"), placeholder: fr("Votre entreprise") },
   email: { label: fr("Adresse e-mail professionnelle"), placeholder: "nom@entreprise.fr" },
   phone: { label: fr("Téléphone"), placeholder: "06 12 34 56 78" },
+  size: { label: fr("Taille de l'entreprise"), placeholder: fr("Choisissez une taille") },
   sector: { label: fr("Secteur d'activité"), placeholder: fr("Choisissez votre secteur") },
   message: {
     label: fr("Quelle tâche aimeriez-vous simplifier ?"),
@@ -58,6 +61,7 @@ const EMPTY: AuditFields = {
   company: "",
   email: "",
   phone: "",
+  size: "",
   sector: "",
   message: "",
   consent: false,
@@ -105,6 +109,21 @@ export function AuditForm({ idPrefix, className }: AuditFormProps) {
     };
     const unsubscribe = auditDraft.subscribe(apply);
     const initial = window.setTimeout(() => apply(auditDraft.get()), 0);
+    return () => {
+      window.clearTimeout(initial);
+      unsubscribe();
+    };
+  }, []);
+
+  // Pré-sélection de la taille depuis la section « Pour qui ».
+  useEffect(() => {
+    const apply = (key: ReturnType<typeof auditSize.get>) => {
+      if (!key) return;
+      setValues((current) => ({ ...current, size: companySizeLabel(key) }));
+      setErrors((current) => ({ ...current, size: undefined }));
+    };
+    const unsubscribe = auditSize.subscribe(apply);
+    const initial = window.setTimeout(() => apply(auditSize.get()), 0);
     return () => {
       window.clearTimeout(initial);
       unsubscribe();
@@ -357,50 +376,40 @@ export function AuditForm({ idPrefix, className }: AuditFormProps) {
               />
             </div>
 
-            <Field
-              id={id("sector")}
-              label={copy.sector.label}
-              error={errors.sector}
-              input={(props) => (
-                <div className="relative">
-                  <select
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field
+                id={id("size")}
+                label={copy.size.label}
+                error={errors.size}
+                input={(props) => (
+                  <SelectInput
+                    {...props}
+                    name="size"
+                    value={values.size}
+                    placeholder={copy.size.placeholder}
+                    options={COMPANY_SIZES.map((size) => size.label)}
+                    onChange={(event) => update("size", event.target.value)}
+                    onBlur={() => blur("size")}
+                  />
+                )}
+              />
+              <Field
+                id={id("sector")}
+                label={copy.sector.label}
+                error={errors.sector}
+                input={(props) => (
+                  <SelectInput
                     {...props}
                     name="sector"
                     value={values.sector}
+                    placeholder={copy.sector.placeholder}
+                    options={SECTORS}
                     onChange={(event) => update("sector", event.target.value)}
                     onBlur={() => blur("sector")}
-                    required
-                    className={cn(
-                      props.className,
-                      "appearance-none pr-11",
-                      !values.sector && "text-dim!",
-                    )}
-                  >
-                    <option value="" disabled>
-                      {copy.sector.placeholder}
-                    </option>
-                    {SECTORS.map((sector) => (
-                      <option key={sector} value={sector} className="bg-ink-900 text-ivory">
-                        {sector}
-                      </option>
-                    ))}
-                  </select>
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 16 16"
-                    className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-mist"
-                  >
-                    <path
-                      d="M4 6l4 4 4-4"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </div>
-              )}
-            />
+                  />
+                )}
+              />
+            </div>
 
             <Field
               id={id("message")}
@@ -629,6 +638,52 @@ function Field({
           {hint}
         </div>
       ) : null}
+    </div>
+  );
+}
+
+/** Liste déroulante du formulaire (valeur vide tant qu'aucun choix n'est fait). */
+function SelectInput({
+  options,
+  placeholder,
+  className,
+  value,
+  ...rest
+}: React.SelectHTMLAttributes<HTMLSelectElement> & {
+  options: readonly string[];
+  placeholder: string;
+  value: string;
+}) {
+  return (
+    <div className="relative">
+      <select
+        {...rest}
+        value={value}
+        required
+        className={cn(className, "appearance-none pr-11", !value && "text-dim!")}
+      >
+        <option value="" disabled>
+          {placeholder}
+        </option>
+        {options.map((option) => (
+          <option key={option} value={option} className="bg-ink-900 text-ivory">
+            {option}
+          </option>
+        ))}
+      </select>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 16 16"
+        className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-mist"
+      >
+        <path
+          d="M4 6l4 4 4-4"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+      </svg>
     </div>
   );
 }

@@ -5,9 +5,28 @@
 
 import { fr } from "./typography";
 
+/**
+ * Taille de l'entreprise : qualifie chaque demande (artisan, PME, ETI).
+ * Les boutons de la section « Pour qui » pré-sélectionnent cette valeur.
+ */
+export const COMPANY_SIZES = [
+  { key: "tpe", label: fr("Artisan ou TPE (moins de 10 salariés)") },
+  { key: "pme", label: fr("PME (10 à 249 salariés)") },
+  { key: "eti", label: fr("ETI (250 salariés et plus)") },
+] as const;
+
+export type CompanySizeKey = (typeof COMPANY_SIZES)[number]["key"];
+
+const SIZE_LABELS: readonly string[] = COMPANY_SIZES.map((size) => size.label);
+
+export function companySizeLabel(key: CompanySizeKey): string {
+  return COMPANY_SIZES.find((size) => size.key === key)?.label ?? "";
+}
+
 export const SECTORS = [
   "Artisanat et bâtiment",
   "Entretien, dépannage et services à domicile",
+  "Maintenance et services techniques",
   "Géomètre-expert et topographie",
   "Services aux entreprises",
   "Commerce et distribution",
@@ -40,6 +59,7 @@ export type AuditFields = {
   company: string;
   email: string;
   phone: string;
+  size: string;
   sector: string;
   message: string;
   consent: boolean;
@@ -81,6 +101,7 @@ export const AUDIT_MESSAGES = {
   company: fr("Indiquez le nom de votre entreprise."),
   email: fr("Indiquez une adresse e-mail valide, par exemple nom@entreprise.fr."),
   phone: fr("Indiquez un numéro de téléphone valide, par exemple 06 12 34 56 78."),
+  size: fr("Sélectionnez la taille de votre entreprise."),
   sector: fr("Sélectionnez votre secteur d'activité."),
   message: fr(
     `Votre message ne doit pas dépasser ${LIMITS.message.toLocaleString("fr-FR")} caractères.`,
@@ -164,6 +185,8 @@ export function validateField(field: AuditFieldName, fields: AuditFields): strin
         return AUDIT_MESSAGES.phone;
       return undefined;
     }
+    case "size":
+      return SIZE_LABELS.includes(fields.size) ? undefined : AUDIT_MESSAGES.size;
     case "sector":
       return SECTORS.includes(fields.sector) ? undefined : AUDIT_MESSAGES.sector;
     case "message":
@@ -178,6 +201,7 @@ export const AUDIT_FIELD_ORDER: AuditFieldName[] = [
   "company",
   "email",
   "phone",
+  "size",
   "sector",
   "message",
   "consent",
@@ -190,6 +214,7 @@ export function sanitizeAudit(input: Record<string, unknown>): AuditFields {
     company: clean(input.company),
     email: clean(input.email).toLowerCase(),
     phone: clean(input.phone),
+    size: clean(input.size),
     sector: clean(input.sector),
     message: clean(input.message, true),
     consent: input.consent === true || input.consent === "on" || input.consent === "true",

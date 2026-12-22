@@ -3,7 +3,7 @@ import { join } from "node:path";
 import Image from "next/image";
 import { about } from "@/content/home";
 import { cn } from "@/lib/cn";
-import { RichText } from "@/components/ui/RichText";
+import { plainText, RichText } from "@/components/ui/RichText";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 
@@ -28,7 +28,7 @@ export function AboutSection() {
         {/* Titre réservé aux lecteurs d'écran et au référencement : visuellement,
             les trois phrases suffisent. */}
         <h1 id="a-propos-title" className="sr-only">
-          {name.title.replaceAll("*", "")}
+          {plainText(name.title)}
         </h1>
         {/* Trois phrases, sans cadre : une montée typographique jusqu'à la chute. */}
         <Reveal

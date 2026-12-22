@@ -70,7 +70,7 @@ const WEEK: Segment[][] = [
 ];
 
 /**
- * Séquence 5 — La transformation. Une semaine de travail : au défilement,
+ * Séquence 6 — La transformation. Une semaine de travail : au défilement,
  * les tâches répétitives se réduisent (prises en charge) et le temps
  * consacré à l'essentiel s'élargit. Illustration sans chiffres.
  */

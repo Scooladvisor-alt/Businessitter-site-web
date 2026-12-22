@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
+import { Check } from "lucide-react";
 import { hero } from "@/content/home";
 import { cta } from "@/content/site";
 import { gsap, MEDIA, useGSAP } from "@/lib/gsap";
@@ -9,8 +10,10 @@ import { RichText } from "@/components/ui/RichText";
 import { SystemPoster } from "@/components/system/SystemPoster";
 
 /**
- * Séquence 1 — Ouverture. Titre centré sur le système 3D ; au défilement,
- * le texte s'efface pendant que des connexions se créent et que des flux
+ * Séquence 1 — Ouverture. En quelques secondes, le visiteur sait que la page
+ * lui parle (entreprises du terrain), ce qui est pris en charge (la liste
+ * des tâches) et comment commencer (l'audit gratuit). Au défilement, le
+ * texte s'efface pendant que des connexions se créent et que des flux
  * s'organisent. Le titre est animé en CSS dès le premier rendu.
  */
 export function Hero() {
@@ -86,23 +89,53 @@ export function Hero() {
             ))}
           </h1>
 
-          <div
-            className="hero-fade mt-10 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row md:mt-14"
+          <ul
+            aria-label={hero.tasksLabel}
+            className="hero-fade mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[clamp(1rem,0.92rem+0.35vw,1.22rem)] text-mist md:mt-9 md:gap-x-3"
             style={{ "--i": 2 } as React.CSSProperties}
+          >
+            {hero.tasks.map((task, index) => (
+              <Fragment key={task}>
+                {index > 0 ? (
+                  <li
+                    aria-hidden="true"
+                    className="hidden size-1 rounded-full bg-white/25 md:block"
+                  />
+                ) : null}
+                <li>{task}</li>
+              </Fragment>
+            ))}
+          </ul>
+
+          <div
+            className="hero-fade mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row md:mt-11"
+            style={{ "--i": 3 } as React.CSSProperties}
           >
             <ButtonLink href="#audit" size="lg" className="w-full sm:w-auto">
               {cta.primary}
             </ButtonLink>
             <ButtonLink
-              href="#approche"
+              href="#possibles"
               variant="secondary"
               size="lg"
               arrow={false}
               className="w-full sm:w-auto"
             >
-              {cta.secondary}
+              {hero.secondary}
             </ButtonLink>
           </div>
+
+          <ul
+            className="hero-fade mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[0.92rem] text-dim"
+            style={{ "--i": 4 } as React.CSSProperties}
+          >
+            {hero.reassurance.map((item) => (
+              <li key={item} className="flex items-center gap-1.5">
+                <Check className="size-3.5 text-aqua" strokeWidth={2.4} aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div

@@ -106,9 +106,9 @@ export const approachPage = frDeep({
         "La confidentialité de vos informations est intégrée dès la conception. Les mesures de protection et les obligations liées au RGPD sont définies pour chaque projet, selon la nature des données traitées.",
     },
     {
-      question: "Mon entreprise est-elle trop petite pour ce type de démarche ?",
+      question: "Mon entreprise est-elle trop petite, ou trop grande, pour ce type de démarche ?",
       answer:
-        "Non. Notre démarche est pensée d'abord pour les artisans, les indépendants et les petites entreprises du terrain. Ce qui compte, c'est l'intérêt concret d'une solution pour votre activité.",
+        "Ni l'un ni l'autre. La démarche s'adapte aux entreprises du terrain de toutes tailles, de l'artisan à l'ETI. Ce qui compte, c'est l'intérêt concret d'une solution pour votre activité.",
     },
     {
       question: "Mon activité n'est pas un métier du terrain. Pouvez-vous m'aider ?",
@@ -124,9 +124,9 @@ export const approachPage = frDeep({
 
 export const solutionsPage = frDeep({
   meta: {
-    title: "Solutions d'IA pour les artisans et les professionnels du terrain",
+    title: "Solutions d'IA pour les entreprises du terrain, de l'artisan à l'ETI",
     description:
-      "Accueil téléphonique, devis, relances, rendez-vous, automatisation et outils sur mesure : les solutions d'IA de Businessitter pour les artisans, les entreprises de services et les géomètres-experts.",
+      "Accueil téléphonique, devis, plannings, comptes rendus d'intervention, relances et outils sur mesure : les solutions d'IA de Businessitter pour les artisans, les PME et les ETI du terrain.",
   },
   title: "Des solutions d'IA pour les *métiers du terrain*.",
   domainsTitle: "Nos domaines d'*intervention*",

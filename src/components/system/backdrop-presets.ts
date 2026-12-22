@@ -119,6 +119,18 @@ export const PRESETS: Record<string, Preset> = {
   },
 
   /**
+   * Pour qui : des couches concentriques, de l'artisan à l'ETI. Le réseau de
+   * l'ouverture achève de s'effacer.
+   */
+  pourqui: ({ p, aspect, mobile }) => ({
+    ...quiet(aspect, lerp(0.15, 0.4, smooth(0, 1, p)), 0.3 * (1 - smooth(0, 0.35, p))),
+    shape: "shells",
+    fieldOpacity: 0.6 * (mobile ? 0.85 : 1),
+    fieldEnergy: 0.4 + 0.3 * p,
+    fieldScale: fit(aspect),
+  }),
+
+  /**
    * Le constat : un tourbillon qui s'emballe avec le flot des tâches, ralentit
    * pendant la question, puis se dénoue en rubans parallèles (flux simples).
    */
@@ -127,7 +139,7 @@ export const PRESETS: Record<string, Preset> = {
     const question = smooth(0.42, 0.46, p) * (1 - smooth(0.56, 0.59, p));
     const resolved = p > 0.58;
     return {
-      ...quiet(aspect, lerp(0.45, 0.2, smooth(0.3, 0.9, p)), 0.3 * (1 - smooth(0, 0.22, p))),
+      ...quiet(aspect, lerp(0.45, 0.2, smooth(0.3, 0.9, p))),
       morph: 0.15,
       connect: 0.8,
       flow: 0.4,
@@ -176,6 +188,9 @@ export const PRESETS: Record<string, Preset> = {
     energy: (p) => 0.4 + 0.4 * p,
     dolly: [0.1, 0.25],
   }),
+
+  /** Les questions : des rubans calmes, pour une lecture posée. */
+  questions: formation({ shape: "streams", opacity: 0.5, energy: 0.4, dolly: [0.05, 0.2] }),
 
   /** Vision : le système réapparaît et s'assemble entièrement, cerné d'un halo. */
   vision: ({ pass, aspect, mobile }) => {

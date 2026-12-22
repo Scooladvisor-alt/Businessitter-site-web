@@ -1,3 +1,4 @@
+import type { CompanySizeKey } from "@/lib/audit";
 import { frDeep } from "@/lib/typography";
 
 /**
@@ -7,36 +8,92 @@ import { frDeep } from "@/lib/typography";
  * entrée de `titleLines` est une ligne animée du titre d'ouverture.
  */
 
-export type SceneKey = "phone" | "mail" | "docs" | "ops" | "journey" | "custom";
+export type SceneKey = "phone" | "docs" | "report" | "journey" | "ops" | "custom";
 export type TaskIcon =
-  "phone" | "mail" | "file" | "copy" | "calendar" | "bell" | "voicemail" | "receipt" | "user";
+  | "phone"
+  | "mail"
+  | "file"
+  | "copy"
+  | "calendar"
+  | "bell"
+  | "voicemail"
+  | "receipt"
+  | "user"
+  | "camera";
 export type TaskStatus = "auto" | "review";
 
+/**
+ * Avatar visé (voir README, « Positionnement ») : le dirigeant d'une
+ * entreprise du terrain, de l'artisan à l'ETI, dont les équipes
+ * interviennent chez les clients et dont l'administratif déborde.
+ */
 export const hero = frDeep({
-  titleLines: ["Professionnels du terrain, intégrez l'IA.", "Faites *plus avec moins*."],
+  titleLines: ["Entreprises du terrain,", "déléguez *l'administratif* à l'IA."],
+  tasksLabel: "Ce que l'IA prend en charge",
+  tasks: ["Appels", "Devis", "Plannings", "Comptes rendus", "Factures", "Relances"],
+  secondary: "Voir des exemples concrets",
+  reassurance: ["De l'artisan à l'ETI", "Audit gratuit et sans engagement"],
+});
+
+/** « Pour qui » : trois profils, un même besoin. */
+export const audiences = frDeep({
+  title: "De l'artisan *à l'ETI*.",
+  cta: "Demander mon audit",
+  items: [
+    {
+      key: "tpe",
+      name: "Artisans",
+      pain: "Vous êtes sur le chantier, le téléphone sonne.",
+      gains: [
+        "Appels pris, rendez-vous calés",
+        "Devis préparés, prêts à valider",
+        "Factures et relances envoyées",
+      ],
+    },
+    {
+      key: "pme",
+      name: "PME",
+      pain: "Votre bureau ressaisit, relance, replanifie.",
+      gains: [
+        "Planning des équipes synchronisé",
+        "Comptes rendus envoyés au client",
+        "Logiciels connectés entre eux",
+      ],
+    },
+    {
+      key: "eti",
+      name: "ETI",
+      pain: "Plusieurs agences, des méthodes à harmoniser.",
+      gains: [
+        "Process communs à vos agences",
+        "Indicateurs consolidés et à jour",
+        "L'IA dans votre ERP, CRM, GMAO",
+      ],
+    },
+  ] as { key: CompanySizeKey; name: string; pain: string; gains: string[] }[],
 });
 
 export const problem = frDeep({
-  title: "Votre entreprise mérite *mieux* que des tâches répétitives.",
+  title: "Sur le terrain, tout roule.\n*Au bureau*, tout s'accumule.",
   transition: "Et si tout cela pouvait fonctionner *autrement* ?",
   resolved: "Le répétitif est pris en charge.",
   resolvedAccent: "Les décisions restent *les vôtres*.",
   legend: { auto: "Pris en charge", review: "À valider par vous" },
   summary:
-    "Illustration : un appel manqué devient une demande qualifiée, les e-mails sont triés, les données synchronisées, les rendez-vous confirmés et les relances envoyées. Les devis et les factures restent à valider par vous.",
+    "Illustration : un appel manqué devient une demande qualifiée, les e-mails sont triés, les comptes rendus envoyés, les données synchronisées, les interventions planifiées et les relances envoyées. Les devis et les factures restent à valider par vous.",
   /** Le flot du quotidien (décor de la première partie). */
   noise: [
-    { icon: "phone", label: "Appel manqué" },
+    { icon: "phone", label: "Appel manqué sur le chantier" },
     { icon: "mail", label: "23 e-mails non lus" },
     { icon: "file", label: "Demande de devis" },
-    { icon: "bell", label: "Relance à faire" },
+    { icon: "bell", label: "Facture impayée à relancer" },
     { icon: "copy", label: "Ressaisie dans le tableur" },
-    { icon: "calendar", label: "Rendez-vous à déplacer" },
+    { icon: "calendar", label: "Intervention à replanifier" },
     { icon: "voicemail", label: "Nouveau message vocal" },
     { icon: "receipt", label: "Facture à envoyer" },
-    { icon: "user", label: "Fiche client à compléter" },
+    { icon: "camera", label: "Photos de chantier à classer" },
     { icon: "file", label: "Compte rendu d'intervention" },
-    { icon: "mail", label: "Pièce jointe manquante" },
+    { icon: "user", label: "Technicien à prévenir" },
     { icon: "calendar", label: "Planning à refaire" },
   ] as { icon: TaskIcon; label: string }[],
   /** Le flux simplifié : à gauche à traiter, à droite pris en charge ou à valider. */
@@ -44,24 +101,56 @@ export const problem = frDeep({
     { icon: "phone", from: "Appel manqué", to: "Demande qualifiée", status: "auto" },
     { icon: "mail", from: "E-mails non lus", to: "Triés et priorisés", status: "auto" },
     { icon: "file", from: "Devis à préparer", to: "Devis à valider", status: "review" },
+    { icon: "camera", from: "Compte rendu à rédiger", to: "Compte rendu envoyé", status: "auto" },
     { icon: "copy", from: "Ressaisie", to: "Données synchronisées", status: "auto" },
-    { icon: "calendar", from: "Rendez-vous à caler", to: "Créneau confirmé", status: "auto" },
+    { icon: "calendar", from: "Intervention à caler", to: "Créneau confirmé", status: "auto" },
     { icon: "bell", from: "Relance oubliée", to: "Relance envoyée", status: "auto" },
     { icon: "receipt", from: "Facture à envoyer", to: "Facture à valider", status: "review" },
   ] as { icon: TaskIcon; from: string; to: string; status: TaskStatus }[],
 });
 
 export const possibilities = frDeep({
-  title: "Ce que l'IA peut faire *pour vous*.",
+  title: "Concrètement, *ça donne quoi* ?",
   caption: "Illustration",
+  stepsLabel: "Comment ça se passe",
   useCases: [
-    { key: "mail", tab: "E-mails", title: "Vos e-mails, *triés* et préparés." },
-    { key: "docs", tab: "Devis", title: "Vos devis, *prêts* à valider." },
-    { key: "ops", tab: "Opérations", title: "Vos outils, *enfin* connectés." },
-    { key: "journey", tab: "Relation client", title: "Vos clients, suivis *sans oubli*." },
-    { key: "phone", tab: "Téléphone", title: "Vos appels, *pris en charge*." },
-    { key: "custom", tab: "Sur mesure", title: "Un outil *pensé* pour votre métier." },
-  ] as { key: SceneKey; tab: string; title: string }[],
+    {
+      key: "phone",
+      tab: "Appels",
+      title: "Vos appels, *pris même sur le chantier*.",
+      steps: ["L'assistant décroche", "Il qualifie la demande", "Il cale le rendez-vous"],
+    },
+    {
+      key: "docs",
+      tab: "Devis",
+      title: "Vos devis, *prêts* à valider.",
+      steps: ["La demande est analysée", "Le devis est prérempli", "Vous validez, il part"],
+    },
+    {
+      key: "report",
+      tab: "Comptes rendus",
+      title: "Vos comptes rendus, *dictés*, pas tapés.",
+      steps: ["Le technicien dicte un vocal", "Le compte rendu est rédigé", "Le client le reçoit"],
+    },
+    {
+      key: "journey",
+      tab: "Suivi client",
+      title: "Vos clients, suivis *sans oubli*.",
+      steps: ["Rendez-vous confirmé", "Rappel la veille", "Devis relancé"],
+    },
+    {
+      key: "ops",
+      tab: "Logiciels",
+      title: "Vos outils, *enfin* connectés.",
+      steps: ["Une seule saisie", "Tout se synchronise", "Vos données restent à jour"],
+    },
+    {
+      key: "custom",
+      tab: "Sur mesure",
+      title: "Un outil *pensé* pour votre métier.",
+      steps: ["Conçu avec vos équipes", "Adapté à vos méthodes", "Relié à vos outils"],
+    },
+  ] as { key: SceneKey; tab: string; title: string; steps: string[] }[],
   prompt: {
     title: "Et vous, qu'aimeriez\u2011vous *automatiser* ?",
     label: "Décrivez la tâche que vous aimeriez automatiser",
@@ -95,32 +184,6 @@ export const scenes = frDeep({
     resultDetail: "Jeudi · 14:00",
     chips: ["Fiche client à jour", "Équipe informée"],
   },
-  mail: {
-    inbox: "Boîte de réception",
-    sorting: "Tri en cours",
-    messages: [
-      { initials: "CL", subject: "Demande de devis — rénovation", tag: "Devis", tone: "amber" },
-      { initials: "FO", subject: "Question sur ma facture", tag: "Facturation", tone: "sky" },
-      {
-        initials: "PR",
-        subject: "Disponibilités la semaine prochaine ?",
-        tag: "Rendez-vous",
-        tone: "aqua",
-      },
-      {
-        initials: "CL",
-        subject: "Réclamation : retard de livraison",
-        tag: "Prioritaire",
-        tone: "ember",
-      },
-      { initials: "NW", subject: "Lettre d'information fournisseur", tag: "Classé", tone: "dim" },
-    ],
-    draftTitle: "Réponse préparée",
-    draftText: "Bonjour, merci pour votre demande. Voici nos disponibilités pour...",
-    draftStatus: "En attente de votre validation",
-    approve: "Valider",
-    edit: "Modifier",
-  },
   docs: {
     sourceTitle: "Informations collectées",
     fields: [
@@ -135,6 +198,22 @@ export const scenes = frDeep({
     total: "Total estimé",
     status: "Prêt pour validation",
     footnote: "Validation humaine avant tout envoi",
+  },
+  report: {
+    voiceTitle: "Message vocal",
+    voiceFrom: "Fin d'intervention",
+    duration: "0:24",
+    transcript: "« Entretien fait, joint remplacé. Prochain passage dans un an. »",
+    photos: "Photos jointes",
+    documentTitle: "Compte rendu",
+    documentRef: "Intervention",
+    fields: [
+      { label: "Prestation", value: "Entretien annuel" },
+      { label: "Travaux", value: "Joint remplacé" },
+      { label: "Prochain passage", value: "Dans un an" },
+    ],
+    sent: "Envoyé au client",
+    invoice: "Facture à valider",
   },
   ops: {
     hub: "Vos automatisations",
@@ -250,10 +329,52 @@ export const trust = frDeep({
   ],
 });
 
+/** Les objections les plus fréquentes, juste avant la demande d'audit. */
+export const faq = frDeep({
+  title: "Vos questions, *sans détour*.",
+  items: [
+    {
+      question: "Je ne suis pas à l'aise avec l'informatique. Est-ce un problème ?",
+      answer:
+        "Non. Nous partons de votre activité, pas de la technologie. Les solutions sont pensées pour être simples à utiliser au quotidien, et nous vous accompagnons à leur prise en main.",
+    },
+    {
+      question: "Faut-il changer de logiciel ?",
+      answer:
+        "Pas nécessairement. Lorsque c'est possible, nous connectons l'IA à vos outils actuels : agenda, messagerie, logiciel de devis et de facturation, ERP ou CRM.",
+    },
+    {
+      question: "Combien cela coûte-t-il ?",
+      answer:
+        "L'audit est gratuit. Si un projet est pertinent, vous recevez une proposition chiffrée avant tout engagement. Nous ne proposons que des projets conçus pour rapporter deux à trois fois leur coût.",
+    },
+    {
+      question: "Et si l'IA se trompe ?",
+      answer:
+        "Les décisions importantes restent les vôtres : devis, factures et réponses sensibles sont soumis à votre validation avant tout envoi.",
+    },
+    {
+      question: "Mon entreprise est-elle trop petite, ou trop grande ?",
+      answer:
+        "Ni l'un ni l'autre. La démarche s'adapte à votre taille, à vos équipes et à vos outils : de l'artisan qui veut libérer ses soirées à l'ETI qui veut harmoniser ses agences.",
+    },
+    {
+      question: "Que se passe-t-il après ma demande ?",
+      answer:
+        "Nous vous recontactons pour convenir d'un premier échange sur votre activité. Vous recevez ensuite un rapport d'audit clair et, si elle est pertinente, une proposition. Vous restez libre de ne pas donner suite.",
+    },
+  ],
+});
+
 export const vision = frDeep({
-  title: "Votre prochaine évolution commence peut-être par une *simple idée*.",
+  title: "Et si l'administratif ne freinait plus *votre croissance* ?",
 });
 
 export const audit = frDeep({
   title: "Demandez votre audit *gratuit*.",
+  assurances: [
+    "Audit et rapport gratuits",
+    "Sans engagement",
+    "Un projet seulement s'il est rentable",
+  ],
 });

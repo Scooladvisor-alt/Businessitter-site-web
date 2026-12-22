@@ -17,9 +17,9 @@ export const site = {
   url: normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL),
   locale: "fr_FR",
   language: "fr-FR",
-  title: fr("Businessitter — L'IA pour les artisans et les professionnels du terrain"),
+  title: fr("Businessitter — L'IA pour les entreprises du terrain, de l'artisan à l'ETI"),
   description: fr(
-    "Businessitter intègre l'intelligence artificielle et l'automatisation chez les artisans, les entreprises de services et les géomètres-experts : appels, devis, relances, rendez-vous et outils métiers sur mesure. Audit gratuit et sans engagement.",
+    "Entreprises du terrain, déléguez l'administratif à l'IA : appels, devis, plannings, comptes rendus d'intervention, factures et relances. Businessitter accompagne les artisans, les PME et les ETI. Audit gratuit et sans engagement.",
   ),
   tagline: fr("L'intelligence artificielle doit s'adapter à votre métier. Pas l'inverse."),
   /** Version affichée en pied de page (segment mis en valeur entre astérisques). */
@@ -29,7 +29,7 @@ export const site = {
     phone: process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || null,
   },
   /** Date de dernière mise à jour des contenus (plan du site). */
-  updatedAt: "2026-11-01",
+  updatedAt: "2026-12-22",
   /** Réalisation présentée sur la page d'accueil (URL à valider). */
   superCalendarUrl: process.env.NEXT_PUBLIC_SUPERCALENDAR_URL?.trim() || "https://supercalendar.fr",
 } as const;
@@ -69,12 +69,14 @@ export const cta = frDeep({
 /** Chapitres de la page d'accueil (indicateur de progression). */
 export const chapters = frDeep([
   { id: "accueil", label: "Accueil" },
+  { id: "pour-qui", label: "Pour qui" },
   { id: "constat", label: "Le constat" },
-  { id: "possibles", label: "Les possibles" },
+  { id: "possibles", label: "Concrètement" },
   { id: "approche", label: "Notre approche" },
   { id: "transformation", label: "La transformation" },
   { id: "realisation", label: "Réalisation" },
   { id: "confiance", label: "Confiance" },
+  { id: "questions", label: "Questions" },
   { id: "vision", label: "Vision" },
   { id: "audit", label: "Audit gratuit" },
 ]);

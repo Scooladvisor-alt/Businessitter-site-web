@@ -5,7 +5,7 @@ import { posterSvg } from "@/components/system/poster-geometry";
 import { wordmarkSvg } from "@/components/ui/logo-paths";
 import { fr } from "@/lib/typography";
 
-export const alt = fr("Businessitter — L'IA pour les artisans et les professionnels du terrain");
+export const alt = fr("Businessitter — L'IA pour les entreprises du terrain, de l'artisan à l'ETI");
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -72,9 +72,9 @@ export default function OpengraphImage() {
               letterSpacing: "-0.045em",
             }}
           >
-            <span>{fr("Professionnels du terrain, intégrez l'IA.")}</span>
+            <span>Entreprises du terrain,</span>
             <div style={{ display: "flex", alignItems: "baseline" }}>
-              <span>Faites</span>
+              <span>déléguez</span>
               <span
                 style={{
                   marginLeft: 18,
@@ -85,9 +85,9 @@ export default function OpengraphImage() {
                   color: "#f3a9b2",
                 }}
               >
-                plus avec moins
+                {fr("l'administratif")}
               </span>
-              <span>.</span>
+              <span style={{ marginLeft: 10 }}>{fr("à l'IA.")}</span>
             </div>
           </div>
         </div>

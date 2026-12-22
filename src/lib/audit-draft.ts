@@ -5,6 +5,8 @@
  * Persistance : sessionStorage (durée de l'onglet uniquement).
  */
 
+import type { CompanySizeKey } from "./audit";
+
 const STORAGE_KEY = "businessitter:audit-draft";
 
 type Listener = (value: string) => void;
@@ -44,6 +46,31 @@ export const auditDraft = {
     listeners.add(listener);
     return () => {
       listeners.delete(listener);
+    };
+  },
+};
+
+/**
+ * Taille d'entreprise choisie depuis la section « Pour qui » : le formulaire
+ * de demande d'audit la pré-sélectionne (le visiteur peut la modifier).
+ */
+type SizeListener = (key: CompanySizeKey) => void;
+
+let selectedSize: CompanySizeKey | null = null;
+const sizeListeners = new Set<SizeListener>();
+
+export const auditSize = {
+  get(): CompanySizeKey | null {
+    return selectedSize;
+  },
+  set(key: CompanySizeKey) {
+    selectedSize = key;
+    sizeListeners.forEach((listener) => listener(key));
+  },
+  subscribe(listener: SizeListener): () => void {
+    sizeListeners.add(listener);
+    return () => {
+      sizeListeners.delete(listener);
     };
   },
 };

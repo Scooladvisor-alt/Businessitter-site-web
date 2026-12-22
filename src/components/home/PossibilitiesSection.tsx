@@ -2,9 +2,10 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import {
+  ArrowRight,
   Blocks,
+  ClipboardCheck,
   HeartHandshake,
-  Mails,
   PhoneCall,
   ReceiptText,
   Workflow,
@@ -18,27 +19,27 @@ import { Reveal } from "@/components/motion/Reveal";
 import { RichText } from "@/components/ui/RichText";
 import { AutomationPrompt } from "./AutomationPrompt";
 import { PhoneScene } from "./scenes/PhoneScene";
-import { InboxScene } from "./scenes/InboxScene";
 import { DocsScene } from "./scenes/DocsScene";
+import { ReportScene } from "./scenes/ReportScene";
 import { OpsScene } from "./scenes/OpsScene";
 import { JourneyScene } from "./scenes/JourneyScene";
 import { CustomScene } from "./scenes/CustomScene";
 
 const ICONS: Record<SceneKey, LucideIcon> = {
   phone: PhoneCall,
-  mail: Mails,
   docs: ReceiptText,
-  ops: Workflow,
+  report: ClipboardCheck,
   journey: HeartHandshake,
+  ops: Workflow,
   custom: Blocks,
 };
 
 const SCENES: Record<SceneKey, React.ComponentType<{ active: boolean }>> = {
   phone: PhoneScene,
-  mail: InboxScene,
   docs: DocsScene,
-  ops: OpsScene,
+  report: ReportScene,
   journey: JourneyScene,
+  ops: OpsScene,
   custom: CustomScene,
 };
 
@@ -47,7 +48,7 @@ const ARTBOARD = { width: 440, height: 400 };
 const DURATION = 7500;
 
 /**
- * Séquence 3 — Le champ des possibles. Vitrine centrée : six cas d'usage,
+ * Séquence 4 — Concrètement. Vitrine centrée : six cas d'usage métier,
  * chacun illustré par une interface animée. Lecture automatique tant que la
  * scène est visible (pause au survol, au focus et en mouvements réduits).
  */
@@ -255,6 +256,28 @@ export function PossibilitiesSection() {
                     <h3 className="text-[clamp(1.6rem,1.2rem+1.5vw,2.6rem)] font-medium leading-[1.08] tracking-[-0.03em] text-ivory">
                       <RichText text={useCase.title} />
                     </h3>
+                    <ol
+                      aria-label={possibilities.stepsLabel}
+                      className="mx-auto mt-5 flex w-fit flex-col items-start gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-3"
+                    >
+                      {useCase.steps.map((step, stepIndex) => (
+                        <li key={step} className="flex items-center gap-3 text-[0.98rem] text-mist">
+                          {stepIndex > 0 ? (
+                            <ArrowRight
+                              className="hidden size-4 shrink-0 text-dim sm:block"
+                              strokeWidth={1.8}
+                              aria-hidden="true"
+                            />
+                          ) : null}
+                          <span className="flex items-center gap-2.5">
+                            <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-white/15 text-[0.75rem] tabular-nums text-ivory">
+                              {stepIndex + 1}
+                            </span>
+                            {step}
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
                   </div>
                 );
               })}

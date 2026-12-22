@@ -6,7 +6,7 @@ import { observeLine } from "@/lib/observe";
 import { cn } from "@/lib/cn";
 
 /**
- * Indicateur discret de progression (grands écrans) : neuf chapitres,
+ * Indicateur discret de progression (grands écrans) : un repère par chapitre,
  * le chapitre courant est mis en évidence, chaque repère est cliquable.
  */
 export function ChapterNav() {

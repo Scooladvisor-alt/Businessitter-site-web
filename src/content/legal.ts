@@ -63,7 +63,7 @@ export const legalInfo: LegalInfo = {
     website: "https://vercel.com",
     address: "440 N Barranca Ave #4133, Covina, CA 91723, États-Unis",
   },
-  lastUpdated: "1er novembre 2026",
+  lastUpdated: "22 décembre 2026",
 };
 
 /** Indique si des informations légales obligatoires restent à compléter. */

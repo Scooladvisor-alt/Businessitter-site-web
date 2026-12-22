@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   BellRing,
   CalendarClock,
+  Camera,
   Check,
   Copy,
   FileText,
@@ -31,6 +32,7 @@ const ICONS: Record<TaskIcon, LucideIcon> = {
   voicemail: Voicemail,
   receipt: Receipt,
   user: UserRound,
+  camera: Camera,
 };
 
 type Row = {
@@ -120,7 +122,7 @@ function FlowPill({ icon, label, state }: { icon: TaskIcon; label: string; state
 }
 
 /**
- * Séquence 2 — Le constat. Scène « collante » en trois temps :
+ * Séquence 3 — Le constat. Scène « collante » en trois temps :
  * le flot du quotidien (des rangées de sollicitations qui s'accumulent et
  * s'accélèrent), la question (tout ralentit), puis un seul flux simple qui
  * traverse une passerelle : le répétitif en sort pris en charge, les
