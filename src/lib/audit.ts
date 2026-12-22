@@ -5,23 +5,12 @@
 
 import { fr } from "./typography";
 
-/**
- * Taille de l'entreprise : qualifie chaque demande (artisan, PME, ETI).
- * Les boutons de la section « Pour qui » pré-sélectionnent cette valeur.
- */
+/** Taille de l'entreprise : qualifie chaque demande (artisan, PME, ETI). */
 export const COMPANY_SIZES = [
-  { key: "tpe", label: fr("Artisan ou TPE (moins de 10 salariés)") },
-  { key: "pme", label: fr("PME (10 à 249 salariés)") },
-  { key: "eti", label: fr("ETI (250 salariés et plus)") },
-] as const;
-
-export type CompanySizeKey = (typeof COMPANY_SIZES)[number]["key"];
-
-const SIZE_LABELS: readonly string[] = COMPANY_SIZES.map((size) => size.label);
-
-export function companySizeLabel(key: CompanySizeKey): string {
-  return COMPANY_SIZES.find((size) => size.key === key)?.label ?? "";
-}
+  "Artisan ou TPE (moins de 10 salariés)",
+  "PME (10 à 249 salariés)",
+  "ETI (250 salariés et plus)",
+].map(fr);
 
 export const SECTORS = [
   "Artisanat et bâtiment",
@@ -186,7 +175,7 @@ export function validateField(field: AuditFieldName, fields: AuditFields): strin
       return undefined;
     }
     case "size":
-      return SIZE_LABELS.includes(fields.size) ? undefined : AUDIT_MESSAGES.size;
+      return COMPANY_SIZES.includes(fields.size) ? undefined : AUDIT_MESSAGES.size;
     case "sector":
       return SECTORS.includes(fields.sector) ? undefined : AUDIT_MESSAGES.sector;
     case "message":

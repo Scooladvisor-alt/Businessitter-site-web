@@ -15,7 +15,7 @@ import { StepArt } from "./StepArt";
 const THRESHOLDS = [0.02, 0.34, 0.67, 0.98];
 
 /**
- * Séquence 5 — Notre approche. Quatre étapes centrées, reliées par une
+ * Séquence 4 — Notre approche. Quatre étapes centrées, reliées par une
  * ligne lumineuse qui progresse au défilement ; chaque étape atteinte
  * s'allume et joue sa petite illustration.
  */

@@ -122,7 +122,7 @@ function FlowPill({ icon, label, state }: { icon: TaskIcon; label: string; state
 }
 
 /**
- * Séquence 3 — Le constat. Scène « collante » en trois temps :
+ * Séquence 2 — Le constat. Scène « collante » en trois temps :
  * le flot du quotidien (des rangées de sollicitations qui s'accumulent et
  * s'accélèrent), la question (tout ralentit), puis un seul flux simple qui
  * traverse une passerelle : le répétitif en sort pris en charge, les

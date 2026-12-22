@@ -5,7 +5,7 @@ import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
 
 /**
- * Séquence 9 — Les questions. Les objections les plus fréquentes, levées
+ * Séquence 8 — Les questions. Les objections les plus fréquentes, levées
  * juste avant la demande d'audit ; réponses repliées pour garder la page légère.
  */
 export function FaqSection() {

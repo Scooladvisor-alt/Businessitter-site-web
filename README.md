@@ -62,14 +62,13 @@ Pour les campagnes publicitaires :
 - promesse principale, reprise du titre d'accueil : « Entreprises du terrain, déléguez
   l'administratif à l'IA. » ;
 - une annonce par profil, avec son irritant en accroche ;
-- liens directs utiles : `/#pour-qui` (les trois profils), `/#possibles` (exemples concrets),
-  `/#audit` (formulaire) ;
+- liens directs utiles : `/#possibles` (exemples concrets), `/#audit` (formulaire) ;
 - chaque demande indique la **taille de l'entreprise** (champ `size` transmis au webhook) : de quoi
   mesurer la part d'artisans, de PME et d'ETI apportée par chaque campagne.
 
 Ce ciblage est porté par les textes :
 
-- héro, « Pour qui », constat, exemples, questions et engagements : `src/content/home.ts` ;
+- héro, constat, exemples, confiance, questions et engagements : `src/content/home.ts` ;
 - titre et description du site, chapitres : `src/content/site.ts` ;
 - tailles d'entreprise et secteurs du formulaire : `src/lib/audit.ts` ;
 - pages intérieures (métiers, FAQ) : `src/content/pages.ts`.
@@ -80,15 +79,15 @@ du fondateur.
 
 ## Parcours de la page d'accueil
 
-La page d'accueil raconte une transformation en onze séquences :
-**pour qui → complexité → exemples concrets → solutions → sérénité → demande d'audit**.
+La page d'accueil raconte une transformation en dix séquences :
+**complexité → exemples concrets → solutions → sérénité → demande d'audit**.
 
 Un même fil visuel accompagne tout le site, en arrière-plan WebGL piloté par le défilement :
 
 - le **système** (réseau de nœuds et de liaisons) : en chaos à l'ouverture, il s'efface pendant
   le parcours puis réapparaît, entièrement organisé, sur « Vision » ;
 - une **nuée de particules** qui change de formation à chaque section, avec ses propres couleurs
-  et son propre mouvement : nébuleuse (ouverture), couches concentriques (pour qui), tourbillon
+  et son propre mouvement : nébuleuse (ouverture), tourbillon
   qui s'emballe puis se dénoue en rubans (constat), champ ondulant (exemples concrets), double
   hélice (approche), éclosion (transformation), treillis (réalisation), sphères concentriques
   (confiance), rubans calmes (questions), halo (vision), anneau (audit), horizon (pied de page).
@@ -100,16 +99,15 @@ intérieures utilisent `page-hero`, `section` (une formation différente par sec
 | #   | Séquence (ancre)                      | Mise en scène                                                                                                         |
 | --- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | 1   | Ouverture (`#accueil`)                | Titre ciblé, tâches prises en charge, deux boutons et réassurance, sur le système 3D (WebGL)                          |
-| 2   | Pour qui (`#pour-qui`)                | Artisans, PME, ETI : irritant, bénéfices, bouton qui pré-sélectionne la taille dans le formulaire                     |
-| 3   | Le constat (`#constat`)               | Le flot des sollicitations s'accumule et s'accélère, la question, puis un seul flux traverse une passerelle           |
-| 4   | Concrètement (`#possibles`)           | Six cas métier (appels, devis, comptes rendus…) : interface animée et étapes, puis « Qu'aimeriez-vous automatiser ? » |
-| 5   | Notre approche (`#approche`)          | Quatre étapes reliées par une ligne lumineuse, chacune avec une petite illustration animée                            |
-| 6   | La transformation (`#transformation`) | Une semaine type : les tâches répétitives se réduisent, le temps utile s'élargit (sans chiffres)                      |
-| 7   | Réalisation (`#realisation`)          | Une carte compacte : SuperCalendar, déjà utilisé par des professionnels, et un lien discret                           |
-| 8   | Confiance (`#confiance`)              | Infrastructure en couches (accès, traitements, validation humaine, supervision)                                       |
-| 9   | Questions (`#questions`)              | Les objections fréquentes (informatique, logiciels, coût, erreurs, taille, suite), réponses repliées                  |
-| 10  | Vision (`#vision`)                    | Le système de l'ouverture réapparaît, organisé ; texte révélé mot à mot                                               |
-| 11  | Audit gratuit (`#audit`)              | Engagements rappelés, puis formulaire de demande d'audit                                                              |
+| 2   | Le constat (`#constat`)               | Le flot des sollicitations s'accumule et s'accélère, la question, puis un seul flux traverse une passerelle           |
+| 3   | Concrètement (`#possibles`)           | Six cas métier (appels, devis, comptes rendus…) : interface animée et étapes, puis « Qu'aimeriez-vous automatiser ? » |
+| 4   | Notre approche (`#approche`)          | Quatre étapes reliées par une ligne lumineuse, chacune avec une petite illustration animée                            |
+| 5   | La transformation (`#transformation`) | Une semaine type : les tâches répétitives se réduisent, le temps utile s'élargit (sans chiffres)                      |
+| 6   | Réalisation (`#realisation`)          | Une carte compacte : SuperCalendar, déjà utilisé par des professionnels, et un lien discret                           |
+| 7   | Confiance (`#confiance`)              | Vos données au centre, accès autorisé ou refusé, puis quatre engagements expliqués en une phrase                      |
+| 8   | Questions (`#questions`)              | Les objections fréquentes (informatique, logiciels, coût, erreurs, taille, suite), réponses repliées                  |
+| 9   | Vision (`#vision`)                    | Le système de l'ouverture réapparaît, organisé ; texte révélé mot à mot                                               |
+| 10  | Audit gratuit (`#audit`)              | Engagements rappelés, puis formulaire de demande d'audit                                                              |
 
 Pages complémentaires : `/approche`, `/solutions`, `/contact`, `/mentions-legales`,
 `/confidentialite`, `/cookies`, ainsi qu'une page 404 personnalisée.

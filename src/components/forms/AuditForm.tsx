@@ -11,7 +11,6 @@ import {
   LIMITS,
   NETWORK_ERROR,
   SECTORS,
-  companySizeLabel,
   sanitizeAudit,
   validateAudit,
   validateField,
@@ -20,7 +19,7 @@ import {
   type AuditFields,
   type AuditResponse,
 } from "@/lib/audit";
-import { auditDraft, auditSize } from "@/lib/audit-draft";
+import { auditDraft } from "@/lib/audit-draft";
 import { cn } from "@/lib/cn";
 import { fr } from "@/lib/typography";
 import { Button, SlidingArrow } from "@/components/ui/Button";
@@ -109,21 +108,6 @@ export function AuditForm({ idPrefix, className }: AuditFormProps) {
     };
     const unsubscribe = auditDraft.subscribe(apply);
     const initial = window.setTimeout(() => apply(auditDraft.get()), 0);
-    return () => {
-      window.clearTimeout(initial);
-      unsubscribe();
-    };
-  }, []);
-
-  // Pré-sélection de la taille depuis la section « Pour qui ».
-  useEffect(() => {
-    const apply = (key: ReturnType<typeof auditSize.get>) => {
-      if (!key) return;
-      setValues((current) => ({ ...current, size: companySizeLabel(key) }));
-      setErrors((current) => ({ ...current, size: undefined }));
-    };
-    const unsubscribe = auditSize.subscribe(apply);
-    const initial = window.setTimeout(() => apply(auditSize.get()), 0);
     return () => {
       window.clearTimeout(initial);
       unsubscribe();
@@ -387,7 +371,7 @@ export function AuditForm({ idPrefix, className }: AuditFormProps) {
                     name="size"
                     value={values.size}
                     placeholder={copy.size.placeholder}
-                    options={COMPANY_SIZES.map((size) => size.label)}
+                    options={COMPANY_SIZES}
                     onChange={(event) => update("size", event.target.value)}
                     onBlur={() => blur("size")}
                   />

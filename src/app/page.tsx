@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { site } from "@/content/site";
 import { Hero } from "@/components/home/Hero";
-import { AudienceSection } from "@/components/home/AudienceSection";
 import { ProblemSection } from "@/components/home/ProblemSection";
 import { PossibilitiesSection } from "@/components/home/PossibilitiesSection";
 import { ApproachSection } from "@/components/home/ApproachSection";
@@ -25,7 +24,6 @@ export default function HomePage() {
     <>
       {/* Chaque séquence est hydratée séparément : le travail est fractionné. */}
       <Hero />
-      <AudienceSection />
       <Suspense>
         <ProblemSection />
       </Suspense>

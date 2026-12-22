@@ -8,7 +8,7 @@ import { SystemPoster } from "@/components/system/SystemPoster";
 import { RichWords } from "@/components/ui/RichWords";
 
 /**
- * Séquence 10 — Vision. Le système du hero réapparaît, désormais organisé ;
+ * Séquence 9 — Vision. Le système du hero réapparaît, désormais organisé ;
  * le message se révèle mot à mot au rythme du défilement.
  */
 export function VisionSection() {

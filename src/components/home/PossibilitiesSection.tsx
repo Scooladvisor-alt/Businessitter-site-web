@@ -48,7 +48,7 @@ const ARTBOARD = { width: 440, height: 400 };
 const DURATION = 7500;
 
 /**
- * Séquence 4 — Concrètement. Vitrine centrée : six cas d'usage métier,
+ * Séquence 3 — Concrètement. Vitrine centrée : six cas d'usage métier,
  * chacun illustré par une interface animée. Lecture automatique tant que la
  * scène est visible (pause au survol, au focus et en mouvements réduits).
  */

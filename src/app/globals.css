@@ -526,7 +526,7 @@ html[data-system="webgl"] .system-poster {
 }
 
 /* ==========================================================================
-   Séquence 3 — Le constat : mise en page statique par défaut ; mise en scène
+   Séquence 2 — Le constat : mise en page statique par défaut ; mise en scène
    « collante » dès que le mouvement est autorisé (html.motion, posée avant
    l'affichage : la hauteur de défilement est réservée, aucun décalage).
    ========================================================================== */
@@ -623,132 +623,6 @@ html.motion [data-problem]:not([data-motion="off"]) {
   50% {
     transform: scaleY(1);
   }
-}
-
-/* ==========================================================================
-   Séquence 8 — Confiance : infrastructure animée
-   ========================================================================== */
-
-[data-trust]:not(.is-inview) .trust-anim {
-  animation-play-state: paused;
-}
-
-.trust-scan {
-  animation: trust-scan 9s linear infinite;
-}
-
-@keyframes trust-scan {
-  to {
-    stroke-dashoffset: -1;
-  }
-}
-
-.trust-packet-in {
-  animation: trust-packet-in 5.2s var(--ease-in-out-quart) infinite;
-}
-
-@keyframes trust-packet-in {
-  0% {
-    transform: translateX(0);
-    opacity: 0;
-  }
-  6% {
-    opacity: 1;
-  }
-  26%,
-  52% {
-    transform: translateX(41px);
-    opacity: 1;
-  }
-  88% {
-    transform: translateX(170px);
-    opacity: 1;
-  }
-  96%,
-  100% {
-    transform: translateX(176px);
-    opacity: 0;
-  }
-}
-
-.trust-checkpoint {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: trust-checkpoint 5.2s var(--ease-in-out-quart) infinite;
-}
-
-@keyframes trust-checkpoint {
-  0%,
-  24%,
-  56%,
-  100% {
-    stroke-opacity: 0.45;
-    transform: scale(1);
-  }
-  32%,
-  48% {
-    stroke-opacity: 1;
-    transform: scale(1.18);
-  }
-}
-
-.trust-packet-out {
-  animation: trust-packet-out 5.2s var(--ease-in-out-quart) 2.6s infinite;
-  opacity: 0;
-}
-
-@keyframes trust-packet-out {
-  0% {
-    transform: translateX(0);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  80% {
-    transform: translateX(160px);
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(170px);
-    opacity: 0;
-  }
-}
-
-/* Mise en relation engagement ↔ couche de l'infrastructure */
-.trust-shape,
-.trust-label,
-.trust-node {
-  transition:
-    opacity 0.5s var(--ease-out-expo),
-    stroke-width 0.5s var(--ease-out-expo),
-    color 0.5s var(--ease-out-expo);
-}
-
-[data-trust]:has([data-card]:hover) .trust-layer {
-  opacity: 0.35;
-  transition: opacity 0.5s var(--ease-out-expo);
-}
-
-[data-trust]:has([data-card="1"]:hover) .trust-layer[data-layer="1"],
-[data-trust]:has([data-card="2"]:hover) .trust-layer[data-layer="2"],
-[data-trust]:has([data-card="3"]:hover) .trust-layer[data-layer="3"],
-[data-trust]:has([data-card="4"]:hover) .trust-layer[data-layer="4"] {
-  opacity: 1;
-}
-
-[data-trust]:has([data-card="1"]:hover) .trust-layer[data-layer="1"] .trust-shape,
-[data-trust]:has([data-card="2"]:hover) .trust-layer[data-layer="2"] .trust-shape,
-[data-trust]:has([data-card="3"]:hover) .trust-layer[data-layer="3"] .trust-shape,
-[data-trust]:has([data-card="4"]:hover) .trust-layer[data-layer="4"] .trust-shape {
-  stroke-width: 2.4;
-}
-
-[data-trust]:has([data-card="1"]:hover) .trust-layer[data-layer="1"] .trust-label,
-[data-trust]:has([data-card="2"]:hover) .trust-layer[data-layer="2"] .trust-label,
-[data-trust]:has([data-card="3"]:hover) .trust-layer[data-layer="3"] .trust-label,
-[data-trust]:has([data-card="4"]:hover) .trust-layer[data-layer="4"] .trust-label {
-  color: var(--color-ivory);
 }
 
 /* ==========================================================================
@@ -917,7 +791,7 @@ html.motion [data-problem]:not([data-motion="off"]) {
 }
 
 /* ==========================================================================
-   Séquence 5 — illustrations des étapes (jouées lorsque l'étape est atteinte)
+   Séquence 4 — illustrations des étapes (jouées lorsque l'étape est atteinte)
    ========================================================================== */
 
 .step-art * {

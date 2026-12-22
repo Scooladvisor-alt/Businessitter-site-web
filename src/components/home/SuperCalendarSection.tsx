@@ -6,7 +6,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { RichText } from "@/components/ui/RichText";
 
 /**
- * Séquence 7 — Réalisation. Une preuve concrète, en une seule carte :
+ * Séquence 6 — Réalisation. Une preuve concrète, en une seule carte :
  * SuperCalendar, conçu par Businessitter et déjà utilisé sur le terrain.
  */
 export function SuperCalendarSection() {

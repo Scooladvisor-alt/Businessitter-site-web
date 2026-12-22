@@ -69,7 +69,6 @@ export const cta = frDeep({
 /** Chapitres de la page d'accueil (indicateur de progression). */
 export const chapters = frDeep([
   { id: "accueil", label: "Accueil" },
-  { id: "pour-qui", label: "Pour qui" },
   { id: "constat", label: "Le constat" },
   { id: "possibles", label: "Concrètement" },
   { id: "approche", label: "Notre approche" },

@@ -5,7 +5,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { AuditForm } from "@/components/forms/AuditForm";
 
 /**
- * Séquence 11 — Conversion : demande d'audit gratuit. Les engagements sont
+ * Séquence 10 — Conversion : demande d'audit gratuit. Les engagements sont
  * rappelés au moment de la décision, juste au-dessus du formulaire.
  */
 export function AuditSection() {

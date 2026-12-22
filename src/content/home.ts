@@ -1,4 +1,3 @@
-import type { CompanySizeKey } from "@/lib/audit";
 import { frDeep } from "@/lib/typography";
 
 /**
@@ -33,44 +32,6 @@ export const hero = frDeep({
   tasks: ["Appels", "Devis", "Plannings", "Comptes rendus", "Factures", "Relances"],
   secondary: "Voir des exemples concrets",
   reassurance: ["De l'artisan à l'ETI", "Audit gratuit et sans engagement"],
-});
-
-/** « Pour qui » : trois profils, un même besoin. */
-export const audiences = frDeep({
-  title: "De l'artisan *à l'ETI*.",
-  cta: "Demander mon audit",
-  items: [
-    {
-      key: "tpe",
-      name: "Artisans",
-      pain: "Vous êtes sur le chantier, le téléphone sonne.",
-      gains: [
-        "Appels pris, rendez-vous calés",
-        "Devis préparés, prêts à valider",
-        "Factures et relances envoyées",
-      ],
-    },
-    {
-      key: "pme",
-      name: "PME",
-      pain: "Votre bureau ressaisit, relance, replanifie.",
-      gains: [
-        "Planning des équipes synchronisé",
-        "Comptes rendus envoyés au client",
-        "Logiciels connectés entre eux",
-      ],
-    },
-    {
-      key: "eti",
-      name: "ETI",
-      pain: "Plusieurs agences, des méthodes à harmoniser.",
-      gains: [
-        "Process communs à vos agences",
-        "Indicateurs consolidés et à jour",
-        "L'IA dans votre ERP, CRM, GMAO",
-      ],
-    },
-  ] as { key: CompanySizeKey; name: string; pain: string; gains: string[] }[],
 });
 
 export const problem = frDeep({
@@ -303,28 +264,37 @@ export const about = frDeep({
 });
 
 export const trust = frDeep({
-  title: "Une IA qui inspire *confiance*.",
-  core: "Vos données",
+  title: "Vos données, *sous bonne garde*.",
+  vault: {
+    title: "Vos données",
+    items: ["Fichier clients", "Devis", "Factures", "Plannings", "Échanges"],
+    allowed: "Vous et votre équipe",
+    allowedStatus: "Accès autorisé",
+    blocked: "Toute autre personne",
+    blockedStatus: "Accès refusé",
+  },
+  description:
+    "Illustration : vos données (fichier clients, devis, factures, plannings, échanges) sont accessibles à vous et aux personnes que vous autorisez ; l'accès est refusé à toute autre personne.",
   items: [
     {
       key: "confidentialite",
       title: "Confidentialité",
-      layer: "Accès maîtrisés",
+      text: "Accès réservés aux personnes et aux outils que vous autorisez.",
     },
     {
       key: "rgpd",
       title: "Démarche RGPD",
-      layer: "Traitements définis",
+      text: "Traitements et protections définis avec vous, projet par projet.",
     },
     {
       key: "controle",
       title: "Contrôle humain",
-      layer: "Validation humaine",
+      text: "Devis, factures, réponses sensibles : rien ne part sans votre accord.",
     },
     {
       key: "fiabilite",
       title: "Fiabilité",
-      layer: "Supervision",
+      text: "Chaque automatisation est testée avant sa mise en service, puis suivie.",
     },
   ],
 });
