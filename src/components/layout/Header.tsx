@@ -9,6 +9,7 @@ import { cn } from "@/lib/cn";
 import { getLenis } from "@/lib/scroll";
 import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
+import { SantaHat } from "@/components/ui/SantaHat";
 
 function isActive(pathname: string, href: string) {
   if (href.includes("#")) return false;
@@ -95,9 +96,12 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <ButtonLink href={auditHref} size="sm" className="hidden sm:inline-flex">
-              {cta.short}
-            </ButtonLink>
+            <span className="group/hat relative inline-flex">
+              <ButtonLink href={auditHref} size="sm">
+                {cta.short}
+              </ButtonLink>
+              <SantaHat className="-left-3 -top-4 w-9 -rotate-[24deg] transition-transform duration-500 ease-out-back group-hover/hat:-rotate-[12deg]" />
+            </span>
             <button
               ref={toggleRef}
               type="button"
