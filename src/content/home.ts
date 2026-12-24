@@ -372,3 +372,18 @@ export const audit = frDeep({
     "Un projet seulement s'il est rentable",
   ],
 });
+
+/**
+ * Calculateur : le coût de l'administratif, calculé uniquement à partir des
+ * chiffres du visiteur (aucun gain n'est promis).
+ */
+export const calculator = frDeep({
+  title: "Combien vous coûte *l'administratif* ?",
+  hours: { label: "Heures d'administratif par semaine", min: 1, max: 40, step: 1, initial: 8 },
+  rate: { label: "Valeur d'une heure de votre temps", min: 20, max: 150, step: 5, initial: 50 },
+  weeks: 47,
+  hoursResult: "heures d'administratif par an",
+  valueResult: "de votre temps par an",
+  note: "Calcul sur 47 semaines travaillées, à partir de vos propres chiffres. L'audit gratuit identifie la part qui peut être automatisée.",
+  cta: "Voir ce qui peut être automatisé",
+});

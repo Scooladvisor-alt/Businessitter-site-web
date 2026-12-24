@@ -10,7 +10,6 @@ import {
   COMPANY_SIZES,
   LIMITS,
   NETWORK_ERROR,
-  SECTORS,
   sanitizeAudit,
   validateAudit,
   validateField,
@@ -40,10 +39,10 @@ const copy = {
     ),
   },
   draftAdded: fr("Votre besoin a été ajouté à votre message."),
-  consent: fr(
-    "J'accepte que Businessitter utilise ces informations pour répondre à ma demande d'audit. Elles ne sont utilisées pour aucune autre finalité.",
+  notice: fr(
+    "En envoyant ce formulaire, vous acceptez que Businessitter utilise ces informations pour répondre à votre demande d'audit, et pour rien d'autre.",
   ),
-  privacy: fr("Consulter la politique de confidentialité"),
+  privacy: fr("Politique de confidentialité"),
   submit: fr("Demander mon audit gratuit"),
   submitting: fr("Envoi en cours..."),
   summaryTitle: fr("Votre demande n'a pas encore été envoyée."),
@@ -71,11 +70,15 @@ type Status = "idle" | "submitting" | "success" | "error";
 type AuditFormProps = {
   /** Préfixe unique des identifiants (plusieurs formulaires peuvent coexister). */
   idPrefix: string;
+  /** Secteur connu d'avance (pages métier) : transmis sans être demandé. */
+  sector?: string;
   className?: string;
 };
 
-export function AuditForm({ idPrefix, className }: AuditFormProps) {
-  const [values, setValues] = useState<AuditFields>(EMPTY);
+export function AuditForm({ idPrefix, sector = "", className }: AuditFormProps) {
+  // L'envoi vaut accord (mention sous le bouton) : aucune case à cocher.
+  const initial: AuditFields = { ...EMPTY, sector, consent: true };
+  const [values, setValues] = useState<AuditFields>(initial);
   const [errors, setErrors] = useState<AuditFieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [serverError, setServerError] = useState<{ message: string; email?: string | null } | null>(
@@ -169,7 +172,7 @@ export function AuditForm({ idPrefix, className }: AuditFormProps) {
 
       if (response.ok && data?.ok) {
         setStatus("success");
-        setValues(EMPTY);
+        setValues(initial);
         setDraftNotice(false);
         auditDraft.clear();
         window.requestAnimationFrame(() => successRef.current?.focus());
@@ -360,40 +363,22 @@ export function AuditForm({ idPrefix, className }: AuditFormProps) {
               />
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              <Field
-                id={id("size")}
-                label={copy.size.label}
-                error={errors.size}
-                input={(props) => (
-                  <SelectInput
-                    {...props}
-                    name="size"
-                    value={values.size}
-                    placeholder={copy.size.placeholder}
-                    options={COMPANY_SIZES}
-                    onChange={(event) => update("size", event.target.value)}
-                    onBlur={() => blur("size")}
-                  />
-                )}
-              />
-              <Field
-                id={id("sector")}
-                label={copy.sector.label}
-                error={errors.sector}
-                input={(props) => (
-                  <SelectInput
-                    {...props}
-                    name="sector"
-                    value={values.sector}
-                    placeholder={copy.sector.placeholder}
-                    options={SECTORS}
-                    onChange={(event) => update("sector", event.target.value)}
-                    onBlur={() => blur("sector")}
-                  />
-                )}
-              />
-            </div>
+            <Field
+              id={id("size")}
+              label={copy.size.label}
+              error={errors.size}
+              input={(props) => (
+                <SelectInput
+                  {...props}
+                  name="size"
+                  value={values.size}
+                  placeholder={copy.size.placeholder}
+                  options={COMPANY_SIZES}
+                  onChange={(event) => update("size", event.target.value)}
+                  onBlur={() => blur("size")}
+                />
+              )}
+            />
 
             <Field
               id={id("message")}
@@ -430,7 +415,7 @@ export function AuditForm({ idPrefix, className }: AuditFormProps) {
                 <textarea
                   {...props}
                   name="message"
-                  rows={4}
+                  rows={3}
                   maxLength={LIMITS.message}
                   placeholder={copy.message.placeholder}
                   value={values.message}
@@ -438,7 +423,7 @@ export function AuditForm({ idPrefix, className }: AuditFormProps) {
                   onBlur={() => blur("message")}
                   className={cn(
                     props.className,
-                    "h-auto min-h-[7.5rem] resize-y py-3.5 leading-relaxed",
+                    "h-auto min-h-[6rem] resize-y py-3.5 leading-relaxed",
                   )}
                 />
               )}
@@ -459,67 +444,6 @@ export function AuditForm({ idPrefix, className }: AuditFormProps) {
                 autoComplete="off"
                 defaultValue=""
               />
-            </div>
-
-            <div>
-              <div className="flex items-start gap-3">
-                <span className="relative mt-0.5 flex size-5 shrink-0">
-                  <input
-                    id={id("consent")}
-                    type="checkbox"
-                    name="consent"
-                    checked={values.consent}
-                    onChange={(event) => {
-                      update("consent", event.target.checked);
-                      if (event.target.checked)
-                        setErrors((previous) => ({ ...previous, consent: undefined }));
-                    }}
-                    aria-invalid={errors.consent ? true : undefined}
-                    aria-describedby={errors.consent ? id("consent-error") : undefined}
-                    required
-                    className={cn(
-                      "peer size-5 cursor-pointer appearance-none rounded-md border bg-white/[0.03] transition-colors checked:border-aqua checked:bg-aqua",
-                      errors.consent ? "border-ember/70" : "border-white/25",
-                    )}
-                  />
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 16 16"
-                    className="pointer-events-none absolute inset-0 m-auto size-3.5 text-ink-950 opacity-0 peer-checked:opacity-100"
-                  >
-                    <path
-                      d="M3.5 8.5l3 3 6-7"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
-                <label
-                  htmlFor={id("consent")}
-                  className="cursor-pointer text-[0.88rem] leading-relaxed text-mist"
-                >
-                  {copy.consent}{" "}
-                  <Link
-                    href="/confidentialite"
-                    className="text-ivory underline decoration-white/30 underline-offset-4 hover:decoration-aqua"
-                  >
-                    {copy.privacy}
-                  </Link>
-                  .
-                </label>
-              </div>
-              {errors.consent ? (
-                <p
-                  id={id("consent-error")}
-                  className="mt-2 flex items-center gap-1.5 pl-8 text-sm text-ember"
-                >
-                  <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />
-                  {errors.consent}
-                </p>
-              ) : null}
             </div>
 
             <div aria-live="polite">
@@ -564,6 +488,16 @@ export function AuditForm({ idPrefix, className }: AuditFormProps) {
                 </>
               )}
             </button>
+            <p className="text-[0.82rem] leading-relaxed text-dim">
+              {copy.notice}{" "}
+              <Link
+                href="/confidentialite"
+                className="text-mist underline decoration-white/25 underline-offset-4 hover:text-ivory hover:decoration-aqua"
+              >
+                {copy.privacy}
+              </Link>
+              .
+            </p>
           </m.form>
         )}
       </AnimatePresence>

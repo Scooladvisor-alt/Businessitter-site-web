@@ -208,18 +208,22 @@ export const solutionsPage = frDeep({
     {
       title: "Artisans",
       text: "Appels, devis et relances pris en charge pendant que vous êtes en intervention.",
+      href: "/metiers/artisans-batiment",
     },
     {
       title: "Entreprises de services",
       text: "Entretien, dépannage, nettoyage : plannings, rappels et suivis clients automatisés.",
+      href: "/metiers/maintenance-depannage",
     },
     {
       title: "Géomètres-experts",
       text: "Devis, suivi des dossiers, rendez-vous : moins d'administratif entre le terrain et le bureau.",
+      href: "/metiers/geometres-experts",
     },
     {
       title: "Une autre activité ?",
       text: "L'audit gratuit permet de voir ce qui est possible pour vous.",
+      href: "/metiers",
     },
   ],
   criteriaTitle: "Comment nous choisissons la *bonne solution*",

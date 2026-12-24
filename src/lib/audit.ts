@@ -177,7 +177,10 @@ export function validateField(field: AuditFieldName, fields: AuditFields): strin
     case "size":
       return COMPANY_SIZES.includes(fields.size) ? undefined : AUDIT_MESSAGES.size;
     case "sector":
-      return SECTORS.includes(fields.sector) ? undefined : AUDIT_MESSAGES.sector;
+      // Facultatif : renseigné automatiquement sur les pages métier.
+      return fields.sector === "" || SECTORS.includes(fields.sector)
+        ? undefined
+        : AUDIT_MESSAGES.sector;
     case "message":
       return fields.message.length > LIMITS.message ? AUDIT_MESSAGES.message : undefined;
     case "consent":

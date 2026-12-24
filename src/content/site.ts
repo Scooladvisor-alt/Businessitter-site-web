@@ -39,7 +39,7 @@ export type NavItem = { label: string; href: string };
 export const mainNav: readonly NavItem[] = frDeep([
   { label: "Notre approche", href: "/approche" },
   { label: "Solutions", href: "/solutions" },
-  { label: "Réalisation", href: "/#realisation" },
+  { label: "Métiers", href: "/metiers" },
   { label: "À propos", href: "/a-propos" },
   { label: "Contact", href: "/contact" },
 ]);
@@ -55,6 +55,7 @@ export const footerNav: readonly NavItem[] = frDeep([
   { label: "Accueil", href: "/" },
   { label: "Notre approche", href: "/approche" },
   { label: "Solutions", href: "/solutions" },
+  { label: "Métiers", href: "/metiers" },
   { label: "Réalisation", href: "/#realisation" },
   { label: "À propos", href: "/a-propos" },
   { label: "Contact", href: "/contact" },
@@ -73,6 +74,7 @@ export const chapters = frDeep([
   { id: "possibles", label: "Concrètement" },
   { id: "approche", label: "Notre approche" },
   { id: "transformation", label: "La transformation" },
+  { id: "calcul", label: "Le calcul" },
   { id: "realisation", label: "Réalisation" },
   { id: "confiance", label: "Confiance" },
   { id: "questions", label: "Questions" },

@@ -62,7 +62,9 @@ Pour les campagnes publicitaires :
 - promesse principale, reprise du titre d'accueil : « Entreprises du terrain, déléguez
   l'administratif à l'IA. » ;
 - une annonce par profil, avec son irritant en accroche ;
-- liens directs utiles : `/#possibles` (exemples concrets), `/#audit` (formulaire) ;
+- pages d'arrivée par métier (une par groupe d'annonces) : `/metiers/artisans-batiment`,
+  `/metiers/ramonage`, `/metiers/maintenance-depannage`, `/metiers/geometres-experts` ;
+- liens directs utiles : `/#possibles` (exemples concrets), `/#calcul` (calculateur), `/#audit` (formulaire) ;
 - chaque demande indique la **taille de l'entreprise** (champ `size` transmis au webhook) : de quoi
   mesurer la part d'artisans, de PME et d'ETI apportée par chaque campagne.
 
@@ -71,7 +73,11 @@ Ce ciblage est porté par les textes :
 - héro, constat, exemples, confiance, questions et engagements : `src/content/home.ts` ;
 - titre et description du site, chapitres : `src/content/site.ts` ;
 - tailles d'entreprise et secteurs du formulaire : `src/lib/audit.ts` ;
-- pages intérieures (métiers, FAQ) : `src/content/pages.ts`.
+- pages métier (irritants, exemples, questions, secteur transmis avec la demande) :
+  `src/content/metiers.ts` ;
+- témoignages clients : `src/content/testimonials.ts` (vide par défaut ; la section n'apparaît
+  qu'avec de vrais témoignages, publiés avec l'accord des personnes) ;
+- pages intérieures (solutions, approche, FAQ) : `src/content/pages.ts`.
 
 Aucun client, chiffre ou résultat n'est revendiqué en dehors de SuperCalendar ; la seule promesse
 chiffrée (« des projets conçus pour rapporter deux à trois fois leur coût ») reprend l'engagement
@@ -79,7 +85,7 @@ du fondateur.
 
 ## Parcours de la page d'accueil
 
-La page d'accueil raconte une transformation en dix séquences :
+La page d'accueil raconte une transformation en onze séquences :
 **complexité → exemples concrets → solutions → sérénité → demande d'audit**.
 
 Un même fil visuel accompagne tout le site, en arrière-plan WebGL piloté par le défilement :
@@ -96,20 +102,23 @@ Chaque section déclare sa mise en scène avec `data-backdrop="<nom>"` (réglage
 `src/components/system/backdrop-presets.ts`, formes dans `field-shapes.ts`) ; les pages
 intérieures utilisent `page-hero`, `section` (une formation différente par section) et `legal`.
 
-| #   | Séquence (ancre)                      | Mise en scène                                                                                                         |
-| --- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| 1   | Ouverture (`#accueil`)                | Titre ciblé, tâches prises en charge, deux boutons et réassurance, sur le système 3D (WebGL)                          |
-| 2   | Le constat (`#constat`)               | Le flot des sollicitations s'accumule et s'accélère, la question, puis un seul flux traverse une passerelle           |
-| 3   | Concrètement (`#possibles`)           | Six cas métier (appels, devis, communications…) : interface animée et étapes, puis « Qu'aimeriez-vous automatiser ? » |
-| 4   | Notre approche (`#approche`)          | Quatre étapes reliées par une ligne lumineuse, chacune avec une petite illustration animée                            |
-| 5   | La transformation (`#transformation`) | Une semaine type : les tâches répétitives se réduisent, le temps utile s'élargit (sans chiffres)                      |
-| 6   | Réalisation (`#realisation`)          | Une carte compacte : SuperCalendar, déjà utilisé par des professionnels, et un lien discret                           |
-| 7   | Confiance (`#confiance`)              | Vos données au centre, accès autorisé ou refusé, puis quatre engagements expliqués en une phrase                      |
-| 8   | Questions (`#questions`)              | Les objections fréquentes (informatique, logiciels, coût, erreurs, taille, suite), réponses repliées                  |
-| 9   | Vision (`#vision`)                    | Le système de l'ouverture réapparaît, organisé ; texte révélé mot à mot                                               |
-| 10  | Audit gratuit (`#audit`)              | Engagements rappelés, puis formulaire de demande d'audit                                                              |
+| #   | Séquence (ancre)                      | Mise en scène                                                                                                                                |
+| --- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Ouverture (`#accueil`)                | Titre ciblé, tâches prises en charge, deux boutons et réassurance, sur le système 3D (WebGL)                                                 |
+| 2   | Le constat (`#constat`)               | Le flot des sollicitations s'accumule et s'accélère, la question, puis un seul flux traverse une passerelle                                  |
+| 3   | Concrètement (`#possibles`)           | Six cas métier (appels, devis, communications…) : interface animée et étapes, puis « Qu'aimeriez-vous automatiser ? »                        |
+| 4   | Notre approche (`#approche`)          | Quatre étapes reliées par une ligne lumineuse, chacune avec une petite illustration animée                                                   |
+| 5   | La transformation (`#transformation`) | Une semaine type : les tâches répétitives se réduisent, le temps utile s'élargit (sans chiffres)                                             |
+| 6   | Le calcul (`#calcul`)                 | Calculateur : le coût annuel de l'administratif, à partir des chiffres du visiteur (aucun gain promis)                                       |
+| 7   | Réalisation (`#realisation`)          | Une carte compacte : SuperCalendar, déjà utilisé par des professionnels, et un lien discret                                                  |
+| 8   | Confiance (`#confiance`)              | Vos données au centre, accès autorisé ou refusé, puis quatre engagements expliqués en une phrase                                             |
+| 9   | Questions (`#questions`)              | Les objections fréquentes (informatique, logiciels, coût, erreurs, taille, suite), réponses repliées (précédées des témoignages s'il y en a) |
+| 10  | Vision (`#vision`)                    | Le système de l'ouverture réapparaît, organisé ; texte révélé mot à mot                                                                      |
+| 11  | Audit gratuit (`#audit`)              | Engagements rappelés, puis formulaire de demande d'audit                                                                                     |
 
-Pages complémentaires : `/approche`, `/solutions`, `/contact`, `/mentions-legales`,
+Pages complémentaires : `/approche`, `/solutions`, `/metiers` et les quatre pages métier
+(irritants, exemples concrets, calculateur, preuve SuperCalendar, questions, formulaire),
+`/contact`, `/mentions-legales`,
 `/confidentialite`, `/cookies`, ainsi qu'une page 404 personnalisée.
 
 ---
@@ -191,6 +200,10 @@ Comportement garanti :
   partagé comme Upstash Redis dans `src/lib/server/rate-limit.ts`).
 - Validation identique côté navigateur et côté serveur (`src/lib/audit.ts`), messages d'erreur
   explicites, récapitulatif des erreurs, état de chargement, confirmation après envoi.
+- Formulaire volontairement court : nom, entreprise, e-mail, téléphone, taille de l'entreprise et
+  message facultatif. Le secteur n'est pas demandé : il est renseigné automatiquement sur les pages
+  métier (vide ailleurs). Pas de case à cocher : une mention sous le bouton indique l'usage des
+  données (base légale : mesures précontractuelles, voir `/confidentialite`).
 
 Exemple de charge utile reçue par le webhook :
 
@@ -226,6 +239,12 @@ Si `NEXT_PUBLIC_GA_MEASUREMENT_ID` est renseigné, un bandeau de consentement ap
 Analytics n'est chargé **qu'après acceptation**. Le choix est conservé six mois et modifiable
 depuis le pied de page et la page `/cookies`. La politique de sécurité du contenu (CSP) n'autorise
 les domaines de Google que dans ce cas.
+
+**Google Search Console** : ajoutez la propriété `https://businessitter.com`, choisissez la
+validation « Balise HTML », copiez la valeur de `content` dans `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`
+(Vercel → Settings → Environment Variables), redéployez, puis cliquez sur « Valider ». Soumettez
+ensuite `https://businessitter.com/sitemap.xml`. (La validation par enregistrement DNS chez le
+registraire fonctionne aussi, sans variable.)
 
 ---
 

@@ -6,8 +6,10 @@ import { ProblemSection } from "@/components/home/ProblemSection";
 import { PossibilitiesSection } from "@/components/home/PossibilitiesSection";
 import { ApproachSection } from "@/components/home/ApproachSection";
 import { TransformationSection } from "@/components/home/TransformationSection";
+import { AdminCostCalculator } from "@/components/home/AdminCostCalculator";
 import { SuperCalendarSection } from "@/components/home/SuperCalendarSection";
 import { TrustSection } from "@/components/home/TrustSection";
+import { Testimonials } from "@/components/home/Testimonials";
 import { FaqSection } from "@/components/home/FaqSection";
 import { VisionSection } from "@/components/home/VisionSection";
 import { AuditSection } from "@/components/home/AuditSection";
@@ -37,11 +39,15 @@ export default function HomePage() {
         <TransformationSection />
       </Suspense>
       <Suspense>
+        <AdminCostCalculator />
+      </Suspense>
+      <Suspense>
         <SuperCalendarSection />
       </Suspense>
       <Suspense>
         <TrustSection />
       </Suspense>
+      <Testimonials />
       <FaqSection />
       <Suspense>
         <VisionSection />

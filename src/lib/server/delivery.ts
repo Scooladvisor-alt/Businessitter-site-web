@@ -41,7 +41,7 @@ function rows(request: AuditFields): [string, string][] {
     ["E-mail", request.email],
     ["Téléphone", request.phone],
     ["Taille de l'entreprise", request.size],
-    ["Secteur d'activité", request.sector],
+    ["Secteur d'activité", request.sector || "—"],
     ["Tâche à simplifier", request.message || "—"],
   ];
 }
