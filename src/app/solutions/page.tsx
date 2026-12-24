@@ -151,7 +151,7 @@ export default function SolutionsPage() {
           <Reveal
             as="ul"
             stagger={0.08}
-            className="mx-auto mt-12 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            className="mx-auto mt-12 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3"
           >
             {page.audiences.map((audience) => (
               <li

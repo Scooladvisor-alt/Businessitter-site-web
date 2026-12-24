@@ -203,23 +203,32 @@ export const solutionsPage = frDeep({
     title: "SuperCalendar, notre logiciel déjà adopté par des *ramoneurs*.",
     link: "Découvrir SuperCalendar",
   },
-  audienceTitle: "Pour quels *métiers* ?",
+  /** Situations du quotidien d'un artisan, chacune avec le projet mis en place. */
+  audienceTitle: "C'est *pour vous* si…",
   audiences: [
     {
-      title: "Artisans",
-      text: "Appels, devis et relances pris en charge pendant que vous êtes en intervention.",
+      title: "Vous ratez des appels sur le chantier",
+      text: "On met en place un assistant qui décroche, note la demande et cale le rendez-vous dans votre agenda.",
     },
     {
-      title: "Entreprises de services",
-      text: "Entretien, dépannage, nettoyage : plannings, rappels et suivis clients automatisés.",
+      title: "Vos devis se font le soir",
+      text: "Le devis est prérempli à partir de la demande du client. Vous n'avez plus qu'à le valider.",
     },
     {
-      title: "Géomètres-experts",
-      text: "Devis, suivi des dossiers, rendez-vous : moins d'administratif entre le terrain et le bureau.",
+      title: "Vos factures attendent d'être relancées",
+      text: "Les relances partent toutes seules, au bon moment. Vous êtes prévenu s'il faut appeler.",
     },
     {
-      title: "Une autre activité ?",
-      text: "L'audit gratuit permet de voir ce qui est possible pour vous.",
+      title: "Votre planning change tous les jours",
+      text: "Les rendez-vous se recalent et vos clients sont prévenus par SMS, sans un coup de fil.",
+    },
+    {
+      title: "Vos comptes rendus s'écrivent le week-end",
+      text: "Vous dictez quelques mots sur place : le compte rendu est mis en forme et envoyé au client.",
+    },
+    {
+      title: "Vous saisissez tout deux fois",
+      text: "Vos outils sont reliés entre eux : une seule saisie, et tout est à jour partout.",
     },
   ],
   criteriaTitle: "Comment nous choisissons la *bonne solution*",
