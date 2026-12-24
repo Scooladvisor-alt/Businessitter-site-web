@@ -148,23 +148,29 @@ export default function SolutionsPage() {
             text={page.audienceTitle}
             className="mx-auto max-w-5xl text-center text-[clamp(2.2rem,1.1rem+3.6vw,4.4rem)] font-medium leading-[1.03] tracking-[-0.038em] text-ivory"
           />
-          <Reveal
-            as="ul"
-            stagger={0.08}
-            className="mx-auto mt-12 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            {page.audiences.map((audience) => (
-              <li
-                key={audience.title}
-                className="surface-raised rounded-[var(--radius-panel)] p-6 text-center"
-              >
-                <h3 className="text-[1.15rem] font-medium tracking-[-0.02em] text-ivory">
-                  {audience.title}
-                </h3>
-                <p className="mt-2 text-[0.97rem] leading-relaxed text-mist">{audience.text}</p>
-              </li>
-            ))}
-          </Reveal>
+          <div className="relative mt-12 md:mt-16">
+            {/* Voile doux : les raisons restent lisibles au-dessus des particules. */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-x-10 -inset-y-12 bg-[radial-gradient(ellipse_60%_65%_at_center,rgb(5_6_10/0.82),rgb(5_6_10/0.4)_60%,transparent)]"
+            />
+            <Reveal
+              as="ul"
+              stagger={0.08}
+              className="relative mx-auto grid w-fit max-w-5xl gap-x-16 gap-y-6 sm:grid-cols-2 md:gap-y-8"
+            >
+              {page.reasons.map((reason) => (
+                <li key={reason} className="flex items-center gap-4">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#ffc88f,#f6aaa8_35%,#bdb6f2_65%,#86e6da)] text-ink-950 shadow-[inset_0_1px_1px_rgb(255_255_255/0.9),0_8px_26px_-10px_rgb(186_181_242/0.8)]">
+                    <Check className="size-5" strokeWidth={2.6} aria-hidden="true" />
+                  </span>
+                  <span className="text-[clamp(1.08rem,1rem+0.35vw,1.3rem)] font-medium leading-snug tracking-[-0.02em] text-ivory">
+                    {reason}
+                  </span>
+                </li>
+              ))}
+            </Reveal>
+          </div>
         </div>
       </section>
 

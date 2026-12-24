@@ -203,33 +203,15 @@ export const solutionsPage = frDeep({
     title: "SuperCalendar, notre logiciel déjà adopté par des *ramoneurs*.",
     link: "Découvrir SuperCalendar",
   },
-  /** Situations du quotidien d'un artisan, chacune avec le projet mis en place. */
+  /** Les situations dans lesquelles un artisan se reconnaît (sans description). */
   audienceTitle: "C'est *pour vous* si…",
-  audiences: [
-    {
-      title: "Vous ratez des appels sur le chantier",
-      text: "On met en place un assistant qui décroche, note la demande et cale le rendez-vous dans votre agenda.",
-    },
-    {
-      title: "Vos devis se font le soir",
-      text: "Le devis est prérempli à partir de la demande du client. Vous n'avez plus qu'à le valider.",
-    },
-    {
-      title: "Vos factures attendent d'être relancées",
-      text: "Les relances partent toutes seules, au bon moment. Vous êtes prévenu s'il faut appeler.",
-    },
-    {
-      title: "Votre planning change tous les jours",
-      text: "Les rendez-vous se recalent et vos clients sont prévenus par SMS, sans un coup de fil.",
-    },
-    {
-      title: "Vos comptes rendus s'écrivent le week-end",
-      text: "Vous dictez quelques mots sur place : le compte rendu est mis en forme et envoyé au client.",
-    },
-    {
-      title: "Vous saisissez tout deux fois",
-      text: "Vos outils sont reliés entre eux : une seule saisie, et tout est à jour partout.",
-    },
+  reasons: [
+    "Vous ratez des appels sur le chantier",
+    "Vos devis se font le soir",
+    "Vos factures attendent d'être relancées",
+    "Votre planning change tous les jours",
+    "Vos comptes rendus s'écrivent le week\u2011end",
+    "Vous saisissez tout deux fois",
   ],
   criteriaTitle: "Comment nous choisissons la *bonne solution*",
   criteria: [
