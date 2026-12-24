@@ -19,7 +19,7 @@ export const site = {
   language: "fr-FR",
   title: fr("Businessitter — L'IA pour les entreprises du terrain, de l'artisan à l'ETI"),
   description: fr(
-    "Entreprises du terrain, déléguez l'administratif à l'IA : appels, devis, plannings, comptes rendus d'intervention, factures et relances. Businessitter accompagne les artisans, les PME et les ETI. Audit gratuit et sans engagement.",
+    "Entreprises du terrain, déléguez l'administratif à l'IA : appels, devis, plannings, factures et relances. De l'artisan à l'ETI. Audit gratuit et sans engagement.",
   ),
   tagline: fr("L'intelligence artificielle doit s'adapter à votre métier. Pas l'inverse."),
   /** Version affichée en pied de page (segment mis en valeur entre astérisques). */
