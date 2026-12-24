@@ -17,9 +17,9 @@ export const site = {
   url: normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL),
   locale: "fr_FR",
   language: "fr-FR",
-  title: fr("Businessitter — L'IA pour les entreprises du terrain, de l'artisan à l'ETI"),
+  title: fr("Businessitter — L'IA pour les artisans et les entreprises du terrain"),
   description: fr(
-    "Entreprises du terrain, déléguez l'administratif à l'IA : appels, devis, plannings, factures et relances. De l'artisan à l'ETI. Audit gratuit et sans engagement.",
+    "Entreprises du terrain, déléguez l'administratif à l'IA : appels, devis, plannings, factures et relances. De l'artisan à la PME. Audit gratuit et sans engagement.",
   ),
   tagline: fr("L'intelligence artificielle doit s'adapter à votre métier. Pas l'inverse."),
   /** Version affichée en pied de page (segment mis en valeur entre astérisques). */
@@ -29,7 +29,7 @@ export const site = {
     phone: process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || null,
   },
   /** Date de dernière mise à jour des contenus (plan du site). */
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-24",
   /** Réalisation présentée sur la page d'accueil (URL à valider). */
   superCalendarUrl: process.env.NEXT_PUBLIC_SUPERCALENDAR_URL?.trim() || "https://supercalendar.fr",
 } as const;
@@ -39,7 +39,7 @@ export type NavItem = { label: string; href: string };
 export const mainNav: readonly NavItem[] = frDeep([
   { label: "Notre approche", href: "/approche" },
   { label: "Solutions", href: "/solutions" },
-  { label: "Métiers", href: "/metiers" },
+  { label: "Réalisation", href: "/#realisation" },
   { label: "À propos", href: "/a-propos" },
   { label: "Contact", href: "/contact" },
 ]);
@@ -55,7 +55,6 @@ export const footerNav: readonly NavItem[] = frDeep([
   { label: "Accueil", href: "/" },
   { label: "Notre approche", href: "/approche" },
   { label: "Solutions", href: "/solutions" },
-  { label: "Métiers", href: "/metiers" },
   { label: "Réalisation", href: "/#realisation" },
   { label: "À propos", href: "/a-propos" },
   { label: "Contact", href: "/contact" },

@@ -30,7 +30,6 @@ const copy = {
   email: { label: fr("Adresse e-mail professionnelle"), placeholder: "nom@entreprise.fr" },
   phone: { label: fr("Téléphone"), placeholder: "06 12 34 56 78" },
   size: { label: fr("Taille de l'entreprise"), placeholder: fr("Choisissez une taille") },
-  sector: { label: fr("Secteur d'activité"), placeholder: fr("Choisissez votre secteur") },
   message: {
     label: fr("Quelle tâche aimeriez-vous simplifier ?"),
     optional: fr("facultatif"),
@@ -60,7 +59,6 @@ const EMPTY: AuditFields = {
   email: "",
   phone: "",
   size: "",
-  sector: "",
   message: "",
   consent: false,
 };
@@ -70,14 +68,12 @@ type Status = "idle" | "submitting" | "success" | "error";
 type AuditFormProps = {
   /** Préfixe unique des identifiants (plusieurs formulaires peuvent coexister). */
   idPrefix: string;
-  /** Secteur connu d'avance (pages métier) : transmis sans être demandé. */
-  sector?: string;
   className?: string;
 };
 
-export function AuditForm({ idPrefix, sector = "", className }: AuditFormProps) {
+export function AuditForm({ idPrefix, className }: AuditFormProps) {
   // L'envoi vaut accord (mention sous le bouton) : aucune case à cocher.
-  const initial: AuditFields = { ...EMPTY, sector, consent: true };
+  const initial: AuditFields = { ...EMPTY, consent: true };
   const [values, setValues] = useState<AuditFields>(initial);
   const [errors, setErrors] = useState<AuditFieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");

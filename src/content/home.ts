@@ -23,15 +23,15 @@ export type TaskStatus = "auto" | "review";
 
 /**
  * Avatar visé (voir README, « Positionnement ») : le dirigeant d'une
- * entreprise du terrain, de l'artisan à l'ETI, dont les équipes
- * interviennent chez les clients et dont l'administratif déborde.
+ * entreprise du terrain, de l'artisan seul à la PME, qui intervient chez
+ * ses clients et dont l'administratif déborde.
  */
 export const hero = frDeep({
   titleLines: ["Entreprises du terrain,", "déléguez *l'administratif à l'IA*."],
   tasksLabel: "Ce que l'IA prend en charge",
   tasks: ["Appels", "Devis", "Plannings", "Communications", "Factures", "Relances"],
   secondary: "Voir des exemples concrets",
-  reassurance: ["De l'artisan à l'ETI", "Audit gratuit et sans engagement"],
+  reassurance: ["De l'artisan à la PME", "Audit gratuit et sans engagement"],
 });
 
 export const problem = frDeep({
@@ -348,9 +348,9 @@ export const faq = frDeep({
         "Les décisions importantes restent les vôtres : devis, factures et réponses sensibles sont soumis à votre validation avant tout envoi.",
     },
     {
-      question: "Mon entreprise est-elle trop petite, ou trop grande ?",
+      question: "Mon entreprise est-elle trop petite ?",
       answer:
-        "Ni l'un ni l'autre. La démarche s'adapte à votre taille, à vos équipes et à vos outils : de l'artisan qui veut libérer ses soirées à l'ETI qui veut harmoniser ses agences.",
+        "Non. La démarche s'adapte à votre taille, à vos équipes et à vos outils : de l'artisan seul qui veut libérer ses soirées à la PME qui coordonne plusieurs équipes sur le terrain.",
     },
     {
       question: "Que se passe-t-il après ma demande ?",

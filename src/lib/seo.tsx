@@ -53,7 +53,7 @@ export function organizationJsonLd(): JsonLdObject {
       "Intelligence artificielle",
       "Intégration de l'IA en entreprise",
       "IA pour les artisans et les métiers du terrain",
-      "Automatisation administrative pour les PME et les ETI",
+      "Automatisation administrative pour les artisans et les PME",
       "Agents IA",
       "Agents conversationnels et téléphoniques",
       "Automatisation des processus métiers",

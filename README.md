@@ -43,38 +43,26 @@ Le site est alors disponible sur http://localhost:3000.
 
 ## Positionnement
 
-**Avatar visé** : le dirigeant d'une **entreprise du terrain**, de l'artisan à l'ETI, c'est-à-dire
-une entreprise dont les équipes interviennent chez les clients ou sur chantier (bâtiment,
-maintenance, dépannage, entretien, services techniques, géomètres-experts…). Son problème : le
-terrain tourne, mais l'administratif déborde (appels manqués, devis en retard, plannings refaits,
-comptes rendus et factures saisis le soir, relances oubliées).
-
-Trois profils, un même besoin :
-
-| Profil   | Taille               | Irritant mis en avant                             | Ce qui change                                            |
-| -------- | -------------------- | ------------------------------------------------- | -------------------------------------------------------- |
-| Artisans | moins de 10 salariés | « Vous êtes sur le chantier, le téléphone sonne » | Appels, devis, factures et relances pris en charge       |
-| PME      | 10 à 249 salariés    | « Votre bureau ressaisit, relance, replanifie »   | Planning, comptes rendus, logiciels connectés            |
-| ETI      | 250 salariés et plus | « Plusieurs agences, des méthodes à harmoniser »  | Process communs, données consolidées, IA dans vos outils |
+**Avatar visé** : le dirigeant d'une **entreprise du terrain**, de l'artisan seul à la PME (moins
+de 250 salariés), qui intervient chez ses clients ou sur chantier. Le discours reste volontairement
+généraliste : pas de page par métier, un même message pour tous les artisans et entreprises du
+terrain. Leur problème commun : le terrain tourne, mais l'administratif déborde (appels manqués,
+devis en retard, plannings refaits, comptes rendus et factures saisis le soir, relances oubliées).
 
 Pour les campagnes publicitaires :
 
 - promesse principale, reprise du titre d'accueil : « Entreprises du terrain, déléguez
   l'administratif à l'IA. » ;
-- une annonce par profil, avec son irritant en accroche ;
-- pages d'arrivée par métier (une par groupe d'annonces) : `/metiers/artisans-batiment`,
-  `/metiers/ramonage`, `/metiers/maintenance-depannage`, `/metiers/geometres-experts` ;
-- liens directs utiles : `/#possibles` (exemples concrets), `/#calcul` (calculateur), `/#audit` (formulaire) ;
-- chaque demande indique la **taille de l'entreprise** (champ `size` transmis au webhook) : de quoi
-  mesurer la part d'artisans, de PME et d'ETI apportée par chaque campagne.
+- page d'arrivée unique : l'accueil ; liens directs utiles : `/#possibles` (exemples concrets),
+  `/#calcul` (calculateur), `/#audit` (formulaire) ;
+- chaque demande indique la **taille de l'entreprise** (champ `size` transmis au webhook : seul,
+  TPE ou PME) : de quoi mesurer le type d'entreprise apporté par chaque campagne.
 
 Ce ciblage est porté par les textes :
 
-- héro, constat, exemples, confiance, questions et engagements : `src/content/home.ts` ;
+- héro, constat, exemples, calculateur, confiance, questions et engagements : `src/content/home.ts` ;
 - titre et description du site, chapitres : `src/content/site.ts` ;
-- tailles d'entreprise et secteurs du formulaire : `src/lib/audit.ts` ;
-- pages métier (irritants, exemples, questions, secteur transmis avec la demande) :
-  `src/content/metiers.ts` ;
+- tailles d'entreprise du formulaire : `src/lib/audit.ts` ;
 - témoignages clients : `src/content/testimonials.ts` (vide par défaut ; la section n'apparaît
   qu'avec de vrais témoignages, publiés avec l'accord des personnes) ;
 - pages intérieures (solutions, approche, FAQ) : `src/content/pages.ts`.
@@ -116,9 +104,7 @@ intérieures utilisent `page-hero`, `section` (une formation différente par sec
 | 10  | Vision (`#vision`)                    | Le système de l'ouverture réapparaît, organisé ; texte révélé mot à mot                                                                      |
 | 11  | Audit gratuit (`#audit`)              | Engagements rappelés, puis formulaire de demande d'audit                                                                                     |
 
-Pages complémentaires : `/approche`, `/solutions`, `/metiers` et les quatre pages métier
-(irritants, exemples concrets, calculateur, preuve SuperCalendar, questions, formulaire),
-`/contact`, `/mentions-legales`,
+Pages complémentaires : `/approche`, `/solutions`, `/contact`, `/mentions-legales`,
 `/confidentialite`, `/cookies`, ainsi qu'une page 404 personnalisée.
 
 ---
@@ -200,10 +186,9 @@ Comportement garanti :
   partagé comme Upstash Redis dans `src/lib/server/rate-limit.ts`).
 - Validation identique côté navigateur et côté serveur (`src/lib/audit.ts`), messages d'erreur
   explicites, récapitulatif des erreurs, état de chargement, confirmation après envoi.
-- Formulaire volontairement court : nom, entreprise, e-mail, téléphone, taille de l'entreprise et
-  message facultatif. Le secteur n'est pas demandé : il est renseigné automatiquement sur les pages
-  métier (vide ailleurs). Pas de case à cocher : une mention sous le bouton indique l'usage des
-  données (base légale : mesures précontractuelles, voir `/confidentialite`).
+- Formulaire volontairement court : nom, entreprise, e-mail, téléphone, taille de l'entreprise
+  (seul, TPE ou PME) et message facultatif. Pas de case à cocher : une mention sous le bouton
+  indique l'usage des données (base légale : mesures précontractuelles, voir `/confidentialite`).
 
 Exemple de charge utile reçue par le webhook :
 
@@ -217,7 +202,6 @@ Exemple de charge utile reçue par le webhook :
   "email": "…",
   "phone": "…",
   "size": "PME (10 à 249 salariés)",
-  "sector": "…",
   "message": "…",
   "consent": true,
   "data": { "…": "les mêmes champs, regroupés" }

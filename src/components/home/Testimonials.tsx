@@ -5,14 +5,10 @@ import { Reveal } from "@/components/motion/Reveal";
 
 /**
  * Témoignages clients. N'affiche rien tant qu'aucun vrai témoignage n'a été
- * ajouté (src/content/testimonials.ts). Sur une page métier, les témoignages
- * de ce métier passent en premier.
+ * ajouté (src/content/testimonials.ts).
  */
-export function Testimonials({ metier }: { metier?: string }) {
-  const items = [...testimonials]
-    .filter((item) => !metier || !item.metier || item.metier === metier)
-    .sort((a, b) => Number(b.metier === metier) - Number(a.metier === metier))
-    .slice(0, 3);
+export function Testimonials() {
+  const items = testimonials.slice(0, 3);
   if (items.length === 0) return null;
 
   return (

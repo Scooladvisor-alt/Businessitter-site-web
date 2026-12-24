@@ -5,7 +5,7 @@ import { posterSvg } from "@/components/system/poster-geometry";
 import { wordmarkSvg } from "@/components/ui/logo-paths";
 import { fr } from "@/lib/typography";
 
-export const alt = fr("Businessitter — L'IA pour les entreprises du terrain, de l'artisan à l'ETI");
+export const alt = fr("Businessitter — L'IA pour les artisans et les entreprises du terrain");
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

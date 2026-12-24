@@ -76,7 +76,6 @@ export default function PrivacyPage() {
             <li>{fr("adresse e-mail professionnelle ;")}</li>
             <li>{fr("numéro de téléphone ;")}</li>
             <li>{fr("taille de l'entreprise ;")}</li>
-            <li>{fr("secteur d'activité ;")}</li>
             <li>{fr("le message que vous choisissez de rédiger (facultatif).")}</li>
           </ul>
           <p>

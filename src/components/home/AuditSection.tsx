@@ -8,7 +8,7 @@ import { AuditForm } from "@/components/forms/AuditForm";
  * Séquence 10 — Conversion : demande d'audit gratuit. Les engagements sont
  * rappelés au moment de la décision, juste au-dessus du formulaire.
  */
-export function AuditSection({ sector }: { sector?: string } = {}) {
+export function AuditSection() {
   return (
     <section
       id="audit"
@@ -43,7 +43,7 @@ export function AuditSection({ sector }: { sector?: string } = {}) {
 
         <Reveal className="mx-auto mt-12 max-w-3xl md:mt-16" y={40}>
           <div className="surface border-aube relative rounded-[var(--radius-stage)] p-6 text-left sm:p-10">
-            <AuditForm idPrefix="audit" sector={sector} />
+            <AuditForm idPrefix="audit" />
           </div>
         </Reveal>
       </div>

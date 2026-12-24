@@ -41,7 +41,6 @@ function rows(request: AuditFields): [string, string][] {
     ["E-mail", request.email],
     ["Téléphone", request.phone],
     ["Taille de l'entreprise", request.size],
-    ["Secteur d'activité", request.sector || "—"],
     ["Tâche à simplifier", request.message || "—"],
   ];
 }
@@ -122,7 +121,6 @@ function webhookChannel(): Channel | null {
         email: request.email,
         phone: request.phone,
         size: request.size,
-        sector: request.sector,
         message: request.message || "",
         consent: request.consent,
       };

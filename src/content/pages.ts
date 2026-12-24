@@ -106,9 +106,9 @@ export const approachPage = frDeep({
         "La confidentialité de vos informations est intégrée dès la conception. Les mesures de protection et les obligations liées au RGPD sont définies pour chaque projet, selon la nature des données traitées.",
     },
     {
-      question: "Mon entreprise est-elle trop petite, ou trop grande, pour ce type de démarche ?",
+      question: "Mon entreprise est-elle trop petite pour ce type de démarche ?",
       answer:
-        "Ni l'un ni l'autre. La démarche s'adapte aux entreprises du terrain de toutes tailles, de l'artisan à l'ETI. Ce qui compte, c'est l'intérêt concret d'une solution pour votre activité.",
+        "Non. La démarche s'adapte aux entreprises du terrain, de l'artisan seul à la PME. Ce qui compte, c'est l'intérêt concret d'une solution pour votre activité.",
     },
     {
       question: "Mon activité n'est pas un métier du terrain. Pouvez-vous m'aider ?",
@@ -124,9 +124,9 @@ export const approachPage = frDeep({
 
 export const solutionsPage = frDeep({
   meta: {
-    title: "Solutions d'IA pour les entreprises du terrain, de l'artisan à l'ETI",
+    title: "Solutions d'IA pour les artisans et les entreprises du terrain",
     description:
-      "Accueil téléphonique, devis, plannings, comptes rendus d'intervention, relances et outils sur mesure : les solutions d'IA de Businessitter pour les artisans, les PME et les ETI du terrain.",
+      "Accueil téléphonique, devis, plannings, comptes rendus d'intervention, relances et outils sur mesure : les solutions d'IA de Businessitter pour les artisans et les PME du terrain.",
   },
   title: "Des solutions d'IA pour les *métiers du terrain*.",
   domainsTitle: "Nos domaines d'*intervention*",
@@ -208,22 +208,18 @@ export const solutionsPage = frDeep({
     {
       title: "Artisans",
       text: "Appels, devis et relances pris en charge pendant que vous êtes en intervention.",
-      href: "/metiers/artisans-batiment",
     },
     {
       title: "Entreprises de services",
       text: "Entretien, dépannage, nettoyage : plannings, rappels et suivis clients automatisés.",
-      href: "/metiers/maintenance-depannage",
     },
     {
       title: "Géomètres-experts",
       text: "Devis, suivi des dossiers, rendez-vous : moins d'administratif entre le terrain et le bureau.",
-      href: "/metiers/geometres-experts",
     },
     {
       title: "Une autre activité ?",
       text: "L'audit gratuit permet de voir ce qui est possible pour vous.",
-      href: "/metiers",
     },
   ],
   criteriaTitle: "Comment nous choisissons la *bonne solution*",

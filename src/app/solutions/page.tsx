@@ -154,22 +154,14 @@ export default function SolutionsPage() {
             className="mx-auto mt-12 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4"
           >
             {page.audiences.map((audience) => (
-              <li key={audience.title}>
-                <Link
-                  href={audience.href}
-                  className="surface-raised group/card flex h-full flex-col items-center rounded-[var(--radius-panel)] p-6 text-center transition-[border-color] duration-500 hover:border-white/25"
-                >
-                  <h3 className="text-[1.15rem] font-medium tracking-[-0.02em] text-ivory">
-                    {audience.title}
-                  </h3>
-                  <p className="mt-2 flex-1 text-[0.97rem] leading-relaxed text-mist">
-                    {audience.text}
-                  </p>
-                  <ArrowUpRight
-                    className="mt-4 size-4 text-aqua transition-transform duration-500 ease-out-expo group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
+              <li
+                key={audience.title}
+                className="surface-raised rounded-[var(--radius-panel)] p-6 text-center"
+              >
+                <h3 className="text-[1.15rem] font-medium tracking-[-0.02em] text-ivory">
+                  {audience.title}
+                </h3>
+                <p className="mt-2 text-[0.97rem] leading-relaxed text-mist">{audience.text}</p>
               </li>
             ))}
           </Reveal>
