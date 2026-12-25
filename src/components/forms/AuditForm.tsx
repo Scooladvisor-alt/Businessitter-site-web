@@ -19,6 +19,7 @@ import {
   type AuditResponse,
 } from "@/lib/audit";
 import { auditDraft } from "@/lib/audit-draft";
+import { trackAuditRequest } from "@/lib/tracking";
 import { cn } from "@/lib/cn";
 import { fr } from "@/lib/typography";
 import { Button, SlidingArrow } from "@/components/ui/Button";
@@ -168,6 +169,7 @@ export function AuditForm({ idPrefix, className }: AuditFormProps) {
 
       if (response.ok && data?.ok) {
         setStatus("success");
+        trackAuditRequest();
         setValues(initial);
         setDraftNotice(false);
         auditDraft.clear();

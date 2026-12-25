@@ -371,6 +371,28 @@ export const audit = frDeep({
     "Sans engagement",
     "Un projet seulement s'il est rentable",
   ],
+  /** Le déroulé, fidèle à la démarche décrite sur la page « Notre approche ». */
+  stepsTitle: "Comment ça se passe",
+  steps: [
+    { title: "Vous envoyez votre demande", text: "Six champs, rien de plus." },
+    {
+      title: "Nous échangeons sur votre activité",
+      text: "Vos journées, vos outils, les tâches qui vous pèsent.",
+    },
+    {
+      title: "Vous recevez votre rapport d'audit",
+      text: "Clair et gratuit, avec une proposition chiffrée si elle est pertinente.",
+    },
+  ],
+  founder: {
+    label: "Votre interlocuteur",
+    name: "Antonin Silandre",
+    role: "Fondateur de Businessitter, créateur de SuperCalendar",
+    quote: "C'est moi qui lis votre demande et qui réalise votre audit.",
+    call: "Appeler",
+    write: "Écrire",
+    more: "En savoir plus",
+  },
 });
 
 /**

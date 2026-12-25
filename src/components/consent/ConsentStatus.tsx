@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { consentStore, hasOptionalTrackers } from "./consent-store";
+import { adsId, analyticsId, consentStore, hasOptionalTrackers } from "./consent-store";
 import { buttonClasses } from "@/components/ui/Button";
 import { fr } from "@/lib/typography";
 
@@ -15,14 +15,20 @@ export function ConsentStatus() {
 
   if (!hasOptionalTrackers) return null;
 
+  const accepted = choice
+    ? [
+        analyticsId && choice.analytics ? fr("la mesure d'audience") : "",
+        adsId && choice.ads ? fr("la mesure publicitaire") : "",
+      ].filter(Boolean)
+    : [];
   const label =
     choice === undefined
       ? fr("Chargement de vos préférences...")
       : choice === null
         ? fr("Aucun choix enregistré pour le moment.")
-        : choice.analytics
-          ? fr("Vous avez accepté la mesure d'audience.")
-          : fr("Vous avez refusé la mesure d'audience.");
+        : accepted.length
+          ? fr(`Vous avez accepté ${accepted.join(" et ")}.`)
+          : fr("Vous avez refusé les traceurs facultatifs.");
 
   return (
     <div className="mt-6 flex flex-col items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:flex-row sm:items-center sm:justify-between">

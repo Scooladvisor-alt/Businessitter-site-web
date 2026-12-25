@@ -224,6 +224,19 @@ Analytics n'est chargé **qu'après acceptation**. Le choix est conservé six mo
 depuis le pied de page et la page `/cookies`. La politique de sécurité du contenu (CSP) n'autorise
 les domaines de Google que dans ce cas.
 
+**Google Ads (mesure des conversions)** : renseignez `NEXT_PUBLIC_GOOGLE_ADS_ID` (AW-…) et
+`NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL` (Google Ads → Objectifs → Conversions → action « Envoi de
+formulaire » → installation manuelle), puis redéployez. Le bandeau propose alors la « mesure
+publicitaire » ; la balise n'est chargée qu'après accord (mode consentement : tout refusé par
+défaut, seul ce qui est accepté est ouvert), et la conversion part à chaque demande d'audit
+transmise (`src/lib/tracking.ts`). La CSP et les pages `/cookies` et `/confidentialite`
+s'adaptent automatiquement. Sans ces variables, rien n'est chargé ni affiché.
+
+**Téléphone** : `NEXT_PUBLIC_CONTACT_PHONE` affiche un numéro cliquable dans la carte
+« Votre interlocuteur » (au-dessus du formulaire), le menu mobile, l'en-tête (à partir de 640 px)
+et le pied de page. **Photo du fondateur** : déposez `public/brand/antonin-silandre.jpg` (format
+portrait) ; elle remplace les initiales sur l'accueil et la page À propos.
+
 **Google Search Console** : ajoutez la propriété `https://businessitter.com`, choisissez la
 validation « Balise HTML », copiez la valeur de `content` dans `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`
 (Vercel → Settings → Environment Variables), redéployez, puis cliquez sur « Valider ». Soumettez

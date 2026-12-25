@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { legalInfo } from "@/content/legal";
-import { analyticsId } from "@/components/consent/consent-store";
+import { adsId, analyticsId, hasOptionalTrackers } from "@/components/consent/consent-store";
 import { ConsentStatus } from "@/components/consent/ConsentStatus";
 import { fr } from "@/lib/typography";
 import { breadcrumbJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
@@ -29,7 +29,13 @@ export default function CookiesPage() {
         </LegalSection>
 
         <LegalSection title={fr("Traceurs utilisés sur ce site")}>
-          {analyticsId ? (
+          {adsId ? (
+            <p>
+              {fr(
+                "Aucune publicité n'est diffusée sur ce site. Une mesure d'audience anonyme (Vercel Web Analytics) fonctionne sans cookie. D'autres traceurs, dont la mesure de l'efficacité de nos annonces Google Ads, ne sont activés que si vous les acceptez : rien n'est déposé avant votre choix.",
+              )}
+            </p>
+          ) : analyticsId ? (
             <p>
               {fr(
                 "Ce site n'utilise aucun traceur publicitaire. Une mesure d'audience anonyme (Vercel Web Analytics) fonctionne sans cookie. Un second outil de mesure d'audience peut être activé, uniquement si vous l'acceptez : rien n'est déposé avant votre choix.",
@@ -60,27 +66,38 @@ export default function CookiesPage() {
                 </td>
                 <td>{fr("Jusqu'à la fermeture de l'onglet")}</td>
               </tr>
+              {hasOptionalTrackers ? (
+                <tr>
+                  <td>businessitter:consent</td>
+                  <td>
+                    {fr(
+                      "Mémoriser vos choix concernant les traceurs facultatifs (stockage local, indispensable).",
+                    )}
+                  </td>
+                  <td>{fr("6 mois")}</td>
+                </tr>
+              ) : null}
               {analyticsId ? (
-                <>
-                  <tr>
-                    <td>businessitter:consent</td>
-                    <td>
-                      {fr(
-                        "Mémoriser votre choix concernant la mesure d'audience (stockage local, indispensable).",
-                      )}
-                    </td>
-                    <td>{fr("6 mois")}</td>
-                  </tr>
-                  <tr>
-                    <td>_ga, _ga_*</td>
-                    <td>
-                      {fr(
-                        "Mesure d'audience (Google Analytics), déposés uniquement après votre accord.",
-                      )}
-                    </td>
-                    <td>{fr("13 mois maximum")}</td>
-                  </tr>
-                </>
+                <tr>
+                  <td>_ga, _ga_*</td>
+                  <td>
+                    {fr(
+                      "Mesure d'audience (Google Analytics), déposés uniquement après votre accord.",
+                    )}
+                  </td>
+                  <td>{fr("13 mois maximum")}</td>
+                </tr>
+              ) : null}
+              {adsId ? (
+                <tr>
+                  <td>_gcl_au, _gcl_aw</td>
+                  <td>
+                    {fr(
+                      "Mesure des conversions publicitaires (Google Ads) : savoir quelle annonce a mené à une demande. Déposés uniquement après votre accord.",
+                    )}
+                  </td>
+                  <td>{fr("90 jours")}</td>
+                </tr>
               ) : null}
             </tbody>
           </table>

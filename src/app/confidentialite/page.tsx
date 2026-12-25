@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { legalInfo } from "@/content/legal";
-import { analyticsId } from "@/components/consent/consent-store";
+import { adsId, analyticsId } from "@/components/consent/consent-store";
 import { fr } from "@/lib/typography";
 import { breadcrumbJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
 import { LegalPage, LegalSection, Value } from "@/components/pages/Legal";
@@ -123,6 +123,14 @@ export default function PrivacyPage() {
                 )}
               </li>
             ) : null}
+            {adsId ? (
+              <li>
+                <strong>{fr("Mesurer l'efficacité de nos annonces Google Ads")}</strong>
+                {fr(
+                  " (savoir quelle annonce a mené à une demande d'audit) : votre consentement (article 6, paragraphe 1, a du RGPD), que vous pouvez retirer à tout moment.",
+                )}
+              </li>
+            ) : null}
           </ul>
           <p>
             {fr(
@@ -148,9 +156,16 @@ export default function PrivacyPage() {
                 "le service de messagerie ou d'automatisation utilisé pour acheminer les demandes envoyées depuis le formulaire (par exemple Resend pour l'envoi d'e-mails) ;",
               )}
             </li>
-            {analyticsId ? (
+            {analyticsId || adsId ? (
               <li>
-                {fr("Google Ireland Limited, pour la mesure d'audience, si vous l'acceptez.")}
+                {fr(
+                  `Google Ireland Limited, pour ${[
+                    analyticsId ? "la mesure d'audience" : "",
+                    adsId ? "la mesure des conversions publicitaires" : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" et ")}, si vous l'acceptez.`,
+                )}
               </li>
             ) : null}
           </ul>

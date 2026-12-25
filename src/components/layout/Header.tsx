@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m } from "motion/react";
-import { cta, legalNav, mainNav } from "@/content/site";
+import { Phone } from "lucide-react";
+import { cta, legalNav, mainNav, site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { getLenis } from "@/lib/scroll";
 import { Logo } from "@/components/ui/Logo";
@@ -96,6 +97,15 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
+            {site.contact.phone ? (
+              <a
+                href={`tel:${site.contact.phone.replace(/[^\d+]/g, "")}`}
+                aria-label={`Appeler le ${site.contact.phone}`}
+                className="hidden size-10 items-center justify-center rounded-full bg-ink-950/[0.06] text-ink-950 transition-colors hover:bg-ink-950/10 sm:inline-flex"
+              >
+                <Phone className="size-4" strokeWidth={1.9} aria-hidden="true" />
+              </a>
+            ) : null}
             <span className="group/hat relative inline-flex">
               <ButtonLink href={auditHref} size="sm">
                 {cta.short}
@@ -189,6 +199,15 @@ export function Header() {
                 >
                   {cta.primary}
                 </ButtonLink>
+                {site.contact.phone ? (
+                  <a
+                    href={`tel:${site.contact.phone.replace(/[^\d+]/g, "")}`}
+                    className="-mt-4 inline-flex items-center justify-center gap-2 text-[1.05rem] font-medium text-ivory"
+                  >
+                    <Phone className="size-4 text-aqua" strokeWidth={1.9} aria-hidden="true" />
+                    {site.contact.phone}
+                  </a>
+                ) : null}
                 <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-dim">
                   {legalNav.map((item) => (
                     <li key={item.href}>

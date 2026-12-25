@@ -23,10 +23,18 @@ export function Footer() {
         <ButtonLink href="/contact" size="md" className="mt-8">
           {cta.primary}
         </ButtonLink>
+        {site.contact.phone ? (
+          <a
+            href={`tel:${site.contact.phone.replace(/[^\d+]/g, "")}`}
+            className="mt-5 text-[0.95rem] font-medium text-ivory underline decoration-white/20 underline-offset-4 hover:decoration-aqua"
+          >
+            {site.contact.phone}
+          </a>
+        ) : null}
         {site.contact.email ? (
           <a
             href={`mailto:${site.contact.email}`}
-            className="mt-5 text-sm text-mist underline decoration-white/20 underline-offset-4 hover:text-ivory"
+            className={`${site.contact.phone ? "mt-2" : "mt-5"} text-sm text-mist underline decoration-white/20 underline-offset-4 hover:text-ivory`}
           >
             {site.contact.email}
           </a>
